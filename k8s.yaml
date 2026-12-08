@@ -21,6 +21,7 @@ metadata:
   namespace: kokoro
 spec:
   replicas: 1
+  progressDeadlineSeconds: 1800
   strategy:
     type: Recreate
   selector:
@@ -47,19 +48,21 @@ spec:
               drop: [ALL]
           env:
             - name: KOKORO_WORKERS
-              value: "4"
+              value: "2"
+            - name: KOKORO_CPU_THREADS
+              value: "1"
             - name: KOKORO_MPS
               value: "1"
             - name: KOKORO_WORKSPACE_MIB
               value: "4096"
           resources:
             requests:
-              cpu: "4"
-              memory: 8Gi
+              cpu: "2"
+              memory: 12Gi
               nvidia.com/gpu: "1"
             limits:
               cpu: "16"
-              memory: 24Gi
+              memory: 12Gi
               nvidia.com/gpu: "1"
           ports:
             - name: http

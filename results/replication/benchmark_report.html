@@ -1,0 +1,1099 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kokoro Kubernetes replication and accuracy</title><style>
+*{box-sizing:border-box}body{margin:0;color:#23323b;background:#f2f5f1;font:16px/1.6 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:44px 22px}
+header,section{background:white;border:1px solid #dde3da;border-radius:14px;padding:28px;margin-bottom:22px}header{border-top:6px solid #76b900}h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:12px 0 18px}h2{font-size:25px;margin-top:0}h3{font-size:18px;margin-top:26px}a{color:#426e00}.label{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#537c12;font-weight:700}.small{font-size:13px;color:#59666c}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.scroll{overflow:auto;min-width:0}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}th,td{padding:10px;text-align:left;border-bottom:1px solid #e6ebe3}th{background:#f5f8f2}.transcripts{white-space:normal;min-width:800px}.transcripts td{vertical-align:top}.chart svg{display:block;width:100%;height:auto}.pass{color:#527f00}.fail{color:#b32c31}summary{cursor:pointer;font-weight:600;padding:16px 0}code,pre{background:#f2f5ef;border-radius:5px;font-size:13px}pre{padding:15px;overflow:auto}footer{padding:0 10px;color:#65716b;font-size:13px}@media(max-width:700px){main{padding:18px 10px}header,section{padding:18px}.grid{grid-template-columns:1fr}}
+</style></head><body><main><header><div class="label">Measured replication · Kubernetes · 2026-12-08</div>
+<h1>Kokoro: performance and accuracy</h1><p>Eager PyTorch versus TensorRT subgraphs with CUDA/cuDNN LSTMs, served by Triton on one allocated GPU.</p>
+<p>2 workers · MPS on · 4096 MiB TensorRT workspace · pinned public models.</p>
+<p><a href="#accuracy">Accuracy</a> · <a href="#reference">Fixed corpus</a> · <a href="#heldout">Additional corpus</a> · <a href="#method">Method</a></p></header>
+<section id="accuracy"><h2>Paired accuracy checks</h2><div class="scroll"><table class=""><thead><tr><th>Corpus</th><th>Metric</th><th>Eager</th><th>Served</th><th>Signed served − eager</th></tr></thead><tbody><tr><td>Fixed benchmark corpus</td><td>WER</td><td>2.614%</td><td>2.614%</td><td>+0.000 pp</td></tr><tr><td>Fixed benchmark corpus</td><td>CER</td><td>1.131%</td><td>1.131%</td><td>+0.000 pp</td></tr><tr><td>Additional accuracy corpus</td><td>WER</td><td>2.560%</td><td>2.560%</td><td>+0.000 pp</td></tr><tr><td>Additional accuracy corpus</td><td>CER</td><td>1.555%</td><td>1.555%</td><td>+0.000 pp</td></tr></tbody></table></div>
+<p>Signed deltas are percentage points, served minus eager. The default gate requires no WER/CER increase and no passage duration change above one percent; invalid audio is rejected.</p>
+<p class="small">Both sides use the same pinned Whisper small.en CPU-int8 recognizer, beam size five, and text normalization. ASR scores measure intelligibility on these English passages; they do not establish speaker or prosody identity. The additional corpus was fixed before this replication's measurements.</p></section>
+<section><h2>Worker selection</h2><div class="scroll"><table class=""><thead><tr><th>Workers</th><th>Requests/s</th><th>p95 ms</th><th>Errors</th></tr></thead><tbody><tr><td>1</td><td>12.31</td><td>561.50</td><td>0</td></tr><tr><td>2</td><td>16.00</td><td>436.08</td><td>0</td></tr></tbody></table></div>
+<p>At concurrency four, two workers increased observed throughput by 30.0% over one worker. Both sweeps completed 960 requests without errors, using one CPU thread per ONNX Runtime session and MPS enabled. The two-worker setting was selected for the final runs above. These observations do not establish a global optimum across hardware.</p>
+<p class="small">Raw sweeps: <a href="tuning/workers1.json">one worker</a> · <a href="tuning/workers2.json">two workers</a>.</p></section>
+<section id="reference"><h2>Fixed benchmark corpus</h2><p>12 English passages · two voices · 24 kHz mono · speed 1.0.</p>
+    <div class="chart"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="784.495625pt" height="251.19625pt" viewBox="0 0 784.495625 251.19625" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Kokoro replication</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 251.19625
+L 784.495625 251.19625
+L 784.495625 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 46.965625 213.64
+L 389.800625 213.64
+L 389.800625 7.2
+L 46.965625 7.2
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="md5e3026753" d="M 0 0
+L 0 3.5
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#md5e3026753" x="104.635613" y="213.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="104.635613" y="228.238438" transform="rotate(-0 104.635613 228.238438)">Short</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#md5e3026753" x="218.383125" y="213.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="218.383125" y="228.238438" transform="rotate(-0 218.383125 228.238438)">Medium</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#md5e3026753" x="332.130637" y="213.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="332.130637" y="228.238438" transform="rotate(-0 332.130637 228.238438)">Long</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_4">
+      <path d="M 46.965625 213.64
+L 389.800625 213.64
+" clip-path="url(#pcd09b55692)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_5">
+      <defs>
+       <path id="m65637a0153" d="M 0 0
+L -3.5 0
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m65637a0153" x="46.965625" y="213.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="39.965625" y="217.439219" transform="rotate(-0 39.965625 217.439219)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6">
+      <path d="M 46.965625 181.304237
+L 389.800625 181.304237
+" clip-path="url(#pcd09b55692)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m65637a0153" x="46.965625" y="181.304237" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="39.965625" y="185.103455" transform="rotate(-0 39.965625 185.103455)">50</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8">
+      <path d="M 46.965625 148.968473
+L 389.800625 148.968473
+" clip-path="url(#pcd09b55692)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m65637a0153" x="46.965625" y="148.968473" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="39.965625" y="152.767692" transform="rotate(-0 39.965625 152.767692)">100</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_10">
+      <path d="M 46.965625 116.63271
+L 389.800625 116.63271
+" clip-path="url(#pcd09b55692)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m65637a0153" x="46.965625" y="116.63271" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="39.965625" y="120.431929" transform="rotate(-0 39.965625 120.431929)">150</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_12">
+      <path d="M 46.965625 84.296947
+L 389.800625 84.296947
+" clip-path="url(#pcd09b55692)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m65637a0153" x="46.965625" y="84.296947" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="39.965625" y="88.096166" transform="rotate(-0 39.965625 88.096166)">200</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_14">
+      <path d="M 46.965625 51.961184
+L 389.800625 51.961184
+" clip-path="url(#pcd09b55692)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m65637a0153" x="46.965625" y="51.961184" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="39.965625" y="55.760402" transform="rotate(-0 39.965625 55.760402)">250</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_16">
+      <path d="M 46.965625 19.62542
+L 389.800625 19.62542
+" clip-path="url(#pcd09b55692)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#m65637a0153" x="46.965625" y="19.62542" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="39.965625" y="23.424639" transform="rotate(-0 39.965625 23.424639)">300</text>
+     </g>
+    </g>
+    <g id="text_11">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="14.798438" y="110.42" transform="rotate(-90 14.798438 110.42)">Complete-audio model p50 (ms)</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 62.549034 213.64
+L 103.498138 213.64
+L 103.498138 168.941538
+L 62.549034 168.941538
+z
+" clip-path="url(#pcd09b55692)" style="fill: #426581"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 176.296546 213.64
+L 217.24565 213.64
+L 217.24565 147.311858
+L 176.296546 147.311858
+z
+" clip-path="url(#pcd09b55692)" style="fill: #426581"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 290.044057 213.64
+L 330.993161 213.64
+L 330.993161 54.84
+L 290.044057 54.84
+z
+" clip-path="url(#pcd09b55692)" style="fill: #426581"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 105.773089 213.64
+L 146.722193 213.64
+L 146.722193 192.905565
+L 105.773089 192.905565
+z
+" clip-path="url(#pcd09b55692)" style="fill: #6b9b17"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 219.5206 213.64
+L 260.469704 213.64
+L 260.469704 169.979723
+L 219.5206 169.979723
+z
+" clip-path="url(#pcd09b55692)" style="fill: #6b9b17"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 333.268112 213.64
+L 374.217216 213.64
+L 374.217216 123.431035
+L 333.268112 123.431035
+z
+" clip-path="url(#pcd09b55692)" style="fill: #6b9b17"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 46.965625 213.64
+L 46.965625 7.2
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 46.965625 213.64
+L 389.800625 213.64
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="83.023586" y="164.06982" transform="rotate(-0 83.023586 164.06982)">69.1</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="196.771098" y="142.44014" transform="rotate(-0 196.771098 142.44014)">102.6</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="310.518609" y="49.968281" transform="rotate(-0 310.518609 49.968281)">245.5</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="126.247641" y="188.033846" transform="rotate(-0 126.247641 188.033846)">32.1</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="239.995152" y="165.108005" transform="rotate(-0 239.995152 165.108005)">67.5</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="353.742664" y="118.559317" transform="rotate(-0 353.742664 118.559317)">139.5</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_11">
+     <path d="M 289.743125 20.47875
+L 305.743125 20.47875
+L 305.743125 14.87875
+L 289.743125 14.87875
+z
+" style="fill: #426581"/>
+    </g>
+    <g id="text_18">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start" x="312.143125" y="20.47875" transform="rotate(-0 312.143125 20.47875)">Eager</text>
+    </g>
+    <g id="patch_12">
+     <path d="M 289.743125 32.22125
+L 305.743125 32.22125
+L 305.743125 26.62125
+L 289.743125 26.62125
+z
+" style="fill: #6b9b17"/>
+    </g>
+    <g id="text_19">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start" x="312.143125" y="32.22125" transform="rotate(-0 312.143125 32.22125)">TensorRT + CUDA</text>
+    </g>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_13">
+    <path d="M 434.460625 213.64
+L 777.295625 213.64
+L 777.295625 7.2
+L 434.460625 7.2
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_4">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#md5e3026753" x="450.044034" y="213.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_20">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="450.044034" y="228.238438" transform="rotate(-0 450.044034 228.238438)">1</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#md5e3026753" x="512.37767" y="213.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_21">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="512.37767" y="228.238438" transform="rotate(-0 512.37767 228.238438)">2</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#md5e3026753" x="574.711307" y="213.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_22">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="574.711307" y="228.238438" transform="rotate(-0 574.711307 228.238438)">4</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_21">
+      <g>
+       <use xlink:href="#md5e3026753" x="637.044943" y="213.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_23">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="637.044943" y="228.238438" transform="rotate(-0 637.044943 228.238438)">8</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#md5e3026753" x="699.37858" y="213.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_24">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="699.37858" y="228.238438" transform="rotate(-0 699.37858 228.238438)">16</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_23">
+      <g>
+       <use xlink:href="#md5e3026753" x="761.712216" y="213.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_25">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="761.712216" y="228.238438" transform="rotate(-0 761.712216 228.238438)">32</text>
+     </g>
+    </g>
+    <g id="text_26">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="605.878125" y="241.916563" transform="rotate(-0 605.878125 241.916563)">Concurrent requests</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_8">
+     <g id="line2d_24">
+      <path d="M 434.460625 188.520572
+L 777.295625 188.520572
+" clip-path="url(#pe8ab22d2c3)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_25">
+      <g>
+       <use xlink:href="#m65637a0153" x="434.460625" y="188.520572" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_27">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="427.460625" y="192.319791" transform="rotate(-0 427.460625 192.319791)">12</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_26">
+      <path d="M 434.460625 147.312615
+L 777.295625 147.312615
+" clip-path="url(#pe8ab22d2c3)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_27">
+      <g>
+       <use xlink:href="#m65637a0153" x="434.460625" y="147.312615" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_28">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="427.460625" y="151.111834" transform="rotate(-0 427.460625 151.111834)">13</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_28">
+      <path d="M 434.460625 106.104658
+L 777.295625 106.104658
+" clip-path="url(#pe8ab22d2c3)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_29">
+      <g>
+       <use xlink:href="#m65637a0153" x="434.460625" y="106.104658" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_29">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="427.460625" y="109.903876" transform="rotate(-0 427.460625 109.903876)">14</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_30">
+      <path d="M 434.460625 64.8967
+L 777.295625 64.8967
+" clip-path="url(#pe8ab22d2c3)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_31">
+      <g>
+       <use xlink:href="#m65637a0153" x="434.460625" y="64.8967" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_30">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="427.460625" y="68.695919" transform="rotate(-0 427.460625 68.695919)">15</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_32">
+      <path d="M 434.460625 23.688743
+L 777.295625 23.688743
+" clip-path="url(#pe8ab22d2c3)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_33">
+      <g>
+       <use xlink:href="#m65637a0153" x="434.460625" y="23.688743" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_31">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="427.460625" y="27.487962" transform="rotate(-0 427.460625 27.487962)">16</text>
+     </g>
+    </g>
+    <g id="text_32">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="408.655937" y="110.42" transform="rotate(-90 408.655937 110.42)">Successful requests / second</text>
+    </g>
+   </g>
+   <g id="line2d_34">
+    <path d="M 450.044034 204.256364
+L 512.37767 30.857871
+L 574.711307 23.290629
+L 637.044943 36.792131
+L 699.37858 21.919334
+L 761.712216 16.583636
+" clip-path="url(#pe8ab22d2c3)" style="fill: none; stroke: #6b9b17; stroke-width: 1.5; stroke-linecap: square"/>
+    <defs>
+     <path id="m4391e39531" d="M 0 3
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132
+C 2.683901 1.55874 3 0.795609 3 0
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132
+C 1.55874 -2.683901 0.795609 -3 0 -3
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132
+C -2.683901 -1.55874 -3 -0.795609 -3 0
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132
+C -1.55874 2.683901 -0.795609 3 0 3
+z
+" style="stroke: #6b9b17"/>
+    </defs>
+    <g clip-path="url(#pe8ab22d2c3)">
+     <use xlink:href="#m4391e39531" x="450.044034" y="204.256364" style="fill: #6b9b17; stroke: #6b9b17"/>
+     <use xlink:href="#m4391e39531" x="512.37767" y="30.857871" style="fill: #6b9b17; stroke: #6b9b17"/>
+     <use xlink:href="#m4391e39531" x="574.711307" y="23.290629" style="fill: #6b9b17; stroke: #6b9b17"/>
+     <use xlink:href="#m4391e39531" x="637.044943" y="36.792131" style="fill: #6b9b17; stroke: #6b9b17"/>
+     <use xlink:href="#m4391e39531" x="699.37858" y="21.919334" style="fill: #6b9b17; stroke: #6b9b17"/>
+     <use xlink:href="#m4391e39531" x="761.712216" y="16.583636" style="fill: #6b9b17; stroke: #6b9b17"/>
+    </g>
+   </g>
+   <g id="patch_14">
+    <path d="M 434.460625 213.64
+L 434.460625 7.2
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 434.460625 213.64
+L 777.295625 213.64
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pcd09b55692">
+   <rect x="46.965625" y="7.2" width="342.835" height="206.44"/>
+  </clipPath>
+  <clipPath id="pe8ab22d2c3">
+   <rect x="434.460625" y="7.2" width="342.835" height="206.44"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><div class="grid"><div class="scroll"><table class=""><thead><tr><th>Passage</th><th>Eager ms</th><th>Hybrid ms</th><th>Speedup</th></tr></thead><tbody><tr><td>Short</td><td>69.12</td><td>32.06</td><td>2.16×</td></tr><tr><td>Medium</td><td>102.56</td><td>67.51</td><td>1.52×</td></tr><tr><td>Long</td><td>245.55</td><td>139.49</td><td>1.76×</td></tr></tbody></table></div><div class="scroll"><table class=""><thead><tr><th>Text to complete audio</th><th>Eager ms</th><th>Served ms</th></tr></thead><tbody><tr><td>Short</td><td>71.84</td><td>38.40</td></tr><tr><td>Medium</td><td>106.80</td><td>75.08</td></tr><tr><td>Long</td><td>247.31</td><td>151.21</td></tr></tbody></table></div></div>
+    <h3>Serving concurrency sweep</h3><div class="scroll"><table class=""><thead><tr><th>Concurrency</th><th>Requests</th><th>Errors</th><th>Requests/s</th><th>Audio-s/s</th><th>p50 ms</th><th>p95 ms</th><th>p99 ms</th></tr></thead><tbody><tr><td>1</td><td>96</td><td>0</td><td>11.62</td><td>121.63</td><td>72.22</td><td>163.13</td><td>170.16</td></tr><tr><td>2</td><td>96</td><td>0</td><td>15.83</td><td>165.68</td><td>106.24</td><td>235.26</td><td>257.52</td></tr><tr><td>4</td><td>96</td><td>0</td><td>16.01</td><td>167.60</td><td>208.14</td><td>447.30</td><td>450.88</td></tr><tr><td>8</td><td>96</td><td>0</td><td>15.68</td><td>164.17</td><td>496.75</td><td>660.63</td><td>677.46</td></tr><tr><td>16</td><td>192</td><td>0</td><td>16.04</td><td>167.95</td><td>947.79</td><td>1179.79</td><td>1239.95</td></tr><tr><td>32</td><td>384</td><td>0</td><td>16.17</td><td>169.31</td><td>1975.49</td><td>2126.95</td><td>2173.07</td></tr></tbody></table></div>
+    <h3>Sustained serving, concurrency 4</h3>
+    <p><strong>15.97 requests/s</strong> · 166.66 audio-seconds/s ·
+    482 successful requests / 30.188 seconds · 0 errors.</p>
+    <p>p50 238.01 ms · p95 443.39 ms · p99 451.93 ms · maximum 490.06 ms.</p>
+    <p>Quality gate: <strong class="pass">PASS</strong>.
+    Maximum absolute duration change: 0.287%.</p>
+    <details><summary>Inspect all 12 paired transcripts and durations</summary><div class="scroll"><table class="transcripts"><thead><tr><th>Case</th><th>Reference</th><th>Eager ASR</th><th>Served ASR</th><th>Duration change</th></tr></thead><tbody><tr><td>0</td><td>Hello, welcome to our voice assistant.</td><td>Hello, welcome to our voice assistant.</td><td>Hello, welcome to our voice assistant.</td><td>+0.000%</td></tr><tr><td>1</td><td>Please confirm your delivery address.</td><td>Please confirm your delivery address.</td><td>Please confirm your delivery address.</td><td>+0.000%</td></tr><tr><td>2</td><td>Your appointment is tomorrow at nine in the morning.</td><td>Your appointment is tomorrow at 9 in the morning.</td><td>Your appointment is tomorrow at 9 in the morning.</td><td>+0.000%</td></tr><tr><td>3</td><td>The train to London leaves in ten minutes.</td><td>The train to London leaves in 10 minutes.</td><td>The train to London leaves in 10 minutes.</td><td>+0.000%</td></tr><tr><td>4</td><td>The weather forecast says that the morning will be clear, with a gentle breeze arriving from the coast by late afternoon.</td><td>The weather forecast says that the morning will be clear with a gentle breeze arriving from the coast by late afternoon.</td><td>The weather forecast says that the morning will be clear, with a gentle breeze arriving from the coast by late afternoon.</td><td>+0.000%</td></tr><tr><td>5</td><td>To reset your password, open the settings menu, select account security, and follow the instructions sent to your email address.</td><td>To reset your password, open the Settings menu, select Account Security, and follow the instructions sent to your email address.</td><td>To reset your password, open the Settings menu, select Account Security, and follow the instructions sent to your email address.</td><td>+0.000%</td></tr><tr><td>6</td><td>Our new speech system helps people listen to articles, learn unfamiliar words, and interact with applications using a natural voice.</td><td>Our new speech system helps people listen to articles, learn unfamiliar words, and interact with applications using a natural voice.</td><td>Our new speech system helps people listen to articles, learn unfamiliar words, and interact with applications using a natural voice.</td><td>-0.287%</td></tr><tr><td>7</td><td>The museum opens at ten o&#x27;clock on weekdays. Children can enter free of charge, and guided tours begin every thirty minutes.</td><td>The museum opens at 10 o&#x27;clock on weekdays. Children can enter free of charge and guided tour begin every 30 minutes.</td><td>The museum opens at 10 o&#x27;clock on weekdays. Children can enter free of charge and guided tour begin every 30 minutes.</td><td>+0.000%</td></tr><tr><td>8</td><td>On Saturday morning, Maya packed a small bag and set off towards the mountains. The road wound through quiet villages and fields of bright yellow flowers. After several hours, she reached a wooden bridge beside a clear stream, where she stopped to enjoy the view and share lunch with her friends.</td><td>On Saturday morning, Maya packed a small bag and set off towards the mountains. The road wound through quiet villages and fields of bright yellow flowers. After several hours, she reached a wooden bridge beside a clear stream, where she stopped to enjoy the view and share lunch with her friends.</td><td>On Saturday morning, Maya packed a small bag and set off towards the mountains. The road wound through quiet villages and fields of bright yellow flowers. After several hours, she reached a wooden bridge beside a clear stream, where she stopped to enjoy the view and share lunch with her friends.</td><td>+0.000%</td></tr><tr><td>9</td><td>A reliable voice assistant needs more than fast speech generation. It must pronounce words clearly, preserve the meaning of each sentence, and respond consistently when many people use it at the same time. Careful testing across short messages and longer passages helps reveal problems before a service reaches its customers.</td><td>A reliable voice assistant needs more than fast speech generation. It must pronounce words clearly, preserve the meaning of each sentence, and respond consistently when many people use it at the same time. Careful testing across short messages and longer passages helps reveal problems before a service reaches its customers.</td><td>A reliable voice assistant needs more than fast speech generation. It must pronounce words clearly, preserve the meaning of each sentence, and respond consistently when many people use it at the same time. Careful testing across short messages and longer passages helps reveal problems before a service reaches its customers.</td><td>+0.000%</td></tr><tr><td>10</td><td>The library has announced a new programme for local students. Every Wednesday afternoon, volunteers will help children practise reading and discover books about science, history, and the natural world. Families are welcome to join the first session, meet the organisers, and suggest topics for future workshops.</td><td>The library has announced a new program for local students. Every Wednesday afternoon, volunteers will help children practice reading and discover books about science, history, and the natural world. Families are welcome to join the first session, meet the organizers, and suggest topics for future workshops.</td><td>The library has announced a new program for local students. Every Wednesday afternoon, volunteers will help children practice reading and discover books about science, history, and the natural world. Families are welcome to join the first session, meet the organizers, and suggest topics for future workshops.</td><td>+0.000%</td></tr><tr><td>11</td><td>When the power returned, the team checked each computer and reviewed the records from the previous evening. Nothing important had been lost. They made fresh copies of the documents, called their colleagues to explain the delay, and agreed to finish the remaining work before the end of the day.</td><td>When the power returned, the team checked each computer and reviewed the records from the previous evening. Nothing important had been lost. They made fresh copies of the documents, called their colleagues to explain the delay, and agreed to finish the remaining work before the end of the day.</td><td>When the power returned, the team checked each computer and reviewed the records from the previous evening. Nothing important had been lost. They made fresh copies of the documents, called their colleagues to explain the delay, and agreed to finish the remaining work before the end of the day.</td><td>+0.000%</td></tr></tbody></table></div></details>
+    <p class="small">Raw measurements: <a href="reference/eager.json">eager</a> · <a href="reference/hybrid.json">hybrid</a> ·
+    <a href="reference/matrix.json">matrix</a> · <a href="reference/sustained.json">sustained</a> ·
+    <a href="reference/quality.json">quality</a> · <a href="reference/corpus.json">corpus</a>.</p></section><section id="heldout"><h2>Additional accuracy corpus</h2><p>24 English passages · two voices · 24 kHz mono · speed 1.0.</p>
+    <div class="chart"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="784.495625pt" height="251.19625pt" viewBox="0 0 784.495625 251.19625" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Kokoro replication</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 251.19625
+L 784.495625 251.19625
+L 784.495625 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 46.965625 213.64
+L 385.075625 213.64
+L 385.075625 7.2
+L 46.965625 7.2
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="md5e3026753" d="M 0 0
+L 0 3.5
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#md5e3026753" x="103.840798" y="213.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="103.840798" y="228.238437" transform="rotate(-0 103.840798 228.238437)">Short</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#md5e3026753" x="216.020625" y="213.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="216.020625" y="228.238437" transform="rotate(-0 216.020625 228.238437)">Medium</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#md5e3026753" x="328.200452" y="213.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="328.200452" y="228.238437" transform="rotate(-0 328.200452 228.238437)">Long</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_4">
+      <path d="M 46.965625 213.64
+L 385.075625 213.64
+" clip-path="url(#pf26e3f0af0)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_5">
+      <defs>
+       <path id="m65637a0153" d="M 0 0
+L -3.5 0
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m65637a0153" x="46.965625" y="213.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="39.965625" y="217.439219" transform="rotate(-0 39.965625 217.439219)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6">
+      <path d="M 46.965625 183.626247
+L 385.075625 183.626247
+" clip-path="url(#pf26e3f0af0)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m65637a0153" x="46.965625" y="183.626247" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="39.965625" y="187.425466" transform="rotate(-0 39.965625 187.425466)">50</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8">
+      <path d="M 46.965625 153.612494
+L 385.075625 153.612494
+" clip-path="url(#pf26e3f0af0)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m65637a0153" x="46.965625" y="153.612494" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="39.965625" y="157.411712" transform="rotate(-0 39.965625 157.411712)">100</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_10">
+      <path d="M 46.965625 123.598741
+L 385.075625 123.598741
+" clip-path="url(#pf26e3f0af0)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m65637a0153" x="46.965625" y="123.598741" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="39.965625" y="127.397959" transform="rotate(-0 39.965625 127.397959)">150</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_12">
+      <path d="M 46.965625 93.584987
+L 385.075625 93.584987
+" clip-path="url(#pf26e3f0af0)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m65637a0153" x="46.965625" y="93.584987" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="39.965625" y="97.384206" transform="rotate(-0 39.965625 97.384206)">200</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_14">
+      <path d="M 46.965625 63.571234
+L 385.075625 63.571234
+" clip-path="url(#pf26e3f0af0)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m65637a0153" x="46.965625" y="63.571234" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="39.965625" y="67.370453" transform="rotate(-0 39.965625 67.370453)">250</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_16">
+      <path d="M 46.965625 33.557481
+L 385.075625 33.557481
+" clip-path="url(#pf26e3f0af0)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#m65637a0153" x="46.965625" y="33.557481" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="39.965625" y="37.3567" transform="rotate(-0 39.965625 37.3567)">300</text>
+     </g>
+    </g>
+    <g id="text_11">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="14.798438" y="110.42" transform="rotate(-90 14.798438 110.42)">Complete-audio model p50 (ms)</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 62.334261 213.64
+L 102.718999 213.64
+L 102.718999 171.777351
+L 62.334261 171.777351
+z
+" clip-path="url(#pf26e3f0af0)" style="fill: #426581"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 174.514089 213.64
+L 214.898827 213.64
+L 214.898827 147.115778
+L 174.514089 147.115778
+z
+" clip-path="url(#pf26e3f0af0)" style="fill: #426581"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 286.693916 213.64
+L 327.078654 213.64
+L 327.078654 54.84
+L 286.693916 54.84
+z
+" clip-path="url(#pf26e3f0af0)" style="fill: #426581"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 104.962596 213.64
+L 145.347334 213.64
+L 145.347334 193.302112
+L 104.962596 193.302112
+z
+" clip-path="url(#pf26e3f0af0)" style="fill: #6b9b17"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 217.142423 213.64
+L 257.527161 213.64
+L 257.527161 169.715635
+L 217.142423 169.715635
+z
+" clip-path="url(#pf26e3f0af0)" style="fill: #6b9b17"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 329.322251 213.64
+L 369.706989 213.64
+L 369.706989 127.373394
+L 329.322251 127.373394
+z
+" clip-path="url(#pf26e3f0af0)" style="fill: #6b9b17"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 46.965625 213.64
+L 46.965625 7.2
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 46.965625 213.64
+L 385.075625 213.64
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="82.52663" y="166.905632" transform="rotate(-0 82.52663 166.905632)">69.7</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="194.706458" y="142.244059" transform="rotate(-0 194.706458 142.244059)">110.8</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="306.886285" y="49.968281" transform="rotate(-0 306.886285 49.968281)">264.5</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="125.154965" y="188.430393" transform="rotate(-0 125.154965 188.430393)">33.9</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="237.334792" y="164.843916" transform="rotate(-0 237.334792 164.843916)">73.2</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="349.51462" y="122.501675" transform="rotate(-0 349.51462 122.501675)">143.7</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_11">
+     <path d="M 285.018125 20.47875
+L 301.018125 20.47875
+L 301.018125 14.87875
+L 285.018125 14.87875
+z
+" style="fill: #426581"/>
+    </g>
+    <g id="text_18">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start" x="307.418125" y="20.47875" transform="rotate(-0 307.418125 20.47875)">Eager</text>
+    </g>
+    <g id="patch_12">
+     <path d="M 285.018125 32.22125
+L 301.018125 32.22125
+L 301.018125 26.62125
+L 285.018125 26.62125
+z
+" style="fill: #6b9b17"/>
+    </g>
+    <g id="text_19">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start" x="307.418125" y="32.22125" transform="rotate(-0 307.418125 32.22125)">TensorRT + CUDA</text>
+    </g>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_13">
+    <path d="M 439.185625 213.64
+L 777.295625 213.64
+L 777.295625 7.2
+L 439.185625 7.2
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_4">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#md5e3026753" x="454.554261" y="213.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_20">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="454.554261" y="228.238437" transform="rotate(-0 454.554261 228.238437)">1</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#md5e3026753" x="516.028807" y="213.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_21">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="516.028807" y="228.238437" transform="rotate(-0 516.028807 228.238437)">2</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#md5e3026753" x="577.503352" y="213.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_22">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="577.503352" y="228.238437" transform="rotate(-0 577.503352 228.238437)">4</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_21">
+      <g>
+       <use xlink:href="#md5e3026753" x="638.977898" y="213.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_23">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="638.977898" y="228.238437" transform="rotate(-0 638.977898 228.238437)">8</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#md5e3026753" x="700.452443" y="213.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_24">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="700.452443" y="228.238437" transform="rotate(-0 700.452443 228.238437)">16</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_23">
+      <g>
+       <use xlink:href="#md5e3026753" x="761.926989" y="213.64" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_25">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="761.926989" y="228.238437" transform="rotate(-0 761.926989 228.238437)">32</text>
+     </g>
+    </g>
+    <g id="text_26">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="608.240625" y="241.916562" transform="rotate(-0 608.240625 241.916562)">Concurrent requests</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_8">
+     <g id="line2d_24">
+      <path d="M 439.185625 200.869856
+L 777.295625 200.869856
+" clip-path="url(#pb3bd853e8f)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_25">
+      <g>
+       <use xlink:href="#m65637a0153" x="439.185625" y="200.869856" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_27">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="432.185625" y="204.669075" transform="rotate(-0 432.185625 204.669075)">11.0</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_26">
+      <path d="M 439.185625 177.473251
+L 777.295625 177.473251
+" clip-path="url(#pb3bd853e8f)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_27">
+      <g>
+       <use xlink:href="#m65637a0153" x="439.185625" y="177.473251" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_28">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="432.185625" y="181.272469" transform="rotate(-0 432.185625 181.272469)">11.5</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_28">
+      <path d="M 439.185625 154.076645
+L 777.295625 154.076645
+" clip-path="url(#pb3bd853e8f)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_29">
+      <g>
+       <use xlink:href="#m65637a0153" x="439.185625" y="154.076645" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_29">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="432.185625" y="157.875864" transform="rotate(-0 432.185625 157.875864)">12.0</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_30">
+      <path d="M 439.185625 130.68004
+L 777.295625 130.68004
+" clip-path="url(#pb3bd853e8f)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_31">
+      <g>
+       <use xlink:href="#m65637a0153" x="439.185625" y="130.68004" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_30">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="432.185625" y="134.479259" transform="rotate(-0 432.185625 134.479259)">12.5</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_32">
+      <path d="M 439.185625 107.283434
+L 777.295625 107.283434
+" clip-path="url(#pb3bd853e8f)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_33">
+      <g>
+       <use xlink:href="#m65637a0153" x="439.185625" y="107.283434" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_31">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="432.185625" y="111.082653" transform="rotate(-0 432.185625 111.082653)">13.0</text>
+     </g>
+    </g>
+    <g id="ytick_13">
+     <g id="line2d_34">
+      <path d="M 439.185625 83.886829
+L 777.295625 83.886829
+" clip-path="url(#pb3bd853e8f)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_35">
+      <g>
+       <use xlink:href="#m65637a0153" x="439.185625" y="83.886829" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_32">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="432.185625" y="87.686048" transform="rotate(-0 432.185625 87.686048)">13.5</text>
+     </g>
+    </g>
+    <g id="ytick_14">
+     <g id="line2d_36">
+      <path d="M 439.185625 60.490224
+L 777.295625 60.490224
+" clip-path="url(#pb3bd853e8f)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_37">
+      <g>
+       <use xlink:href="#m65637a0153" x="439.185625" y="60.490224" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_33">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="432.185625" y="64.289442" transform="rotate(-0 432.185625 64.289442)">14.0</text>
+     </g>
+    </g>
+    <g id="ytick_15">
+     <g id="line2d_38">
+      <path d="M 439.185625 37.093618
+L 777.295625 37.093618
+" clip-path="url(#pb3bd853e8f)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_39">
+      <g>
+       <use xlink:href="#m65637a0153" x="439.185625" y="37.093618" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_34">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="432.185625" y="40.892837" transform="rotate(-0 432.185625 40.892837)">14.5</text>
+     </g>
+    </g>
+    <g id="ytick_16">
+     <g id="line2d_40">
+      <path d="M 439.185625 13.697013
+L 777.295625 13.697013
+" clip-path="url(#pb3bd853e8f)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_41">
+      <g>
+       <use xlink:href="#m65637a0153" x="439.185625" y="13.697013" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_35">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="432.185625" y="17.496232" transform="rotate(-0 432.185625 17.496232)">15.0</text>
+     </g>
+    </g>
+    <g id="text_36">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="403.840313" y="110.42" transform="rotate(-90 403.840313 110.42)">Successful requests / second</text>
+    </g>
+   </g>
+   <g id="line2d_42">
+    <path d="M 454.554261 204.256364
+L 516.028807 29.179722
+L 577.503352 23.21623
+L 638.977898 18.481995
+L 700.452443 16.583636
+L 761.926989 20.549427
+" clip-path="url(#pb3bd853e8f)" style="fill: none; stroke: #6b9b17; stroke-width: 1.5; stroke-linecap: square"/>
+    <defs>
+     <path id="m4391e39531" d="M 0 3
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132
+C 2.683901 1.55874 3 0.795609 3 0
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132
+C 1.55874 -2.683901 0.795609 -3 0 -3
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132
+C -2.683901 -1.55874 -3 -0.795609 -3 0
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132
+C -1.55874 2.683901 -0.795609 3 0 3
+z
+" style="stroke: #6b9b17"/>
+    </defs>
+    <g clip-path="url(#pb3bd853e8f)">
+     <use xlink:href="#m4391e39531" x="454.554261" y="204.256364" style="fill: #6b9b17; stroke: #6b9b17"/>
+     <use xlink:href="#m4391e39531" x="516.028807" y="29.179722" style="fill: #6b9b17; stroke: #6b9b17"/>
+     <use xlink:href="#m4391e39531" x="577.503352" y="23.21623" style="fill: #6b9b17; stroke: #6b9b17"/>
+     <use xlink:href="#m4391e39531" x="638.977898" y="18.481995" style="fill: #6b9b17; stroke: #6b9b17"/>
+     <use xlink:href="#m4391e39531" x="700.452443" y="16.583636" style="fill: #6b9b17; stroke: #6b9b17"/>
+     <use xlink:href="#m4391e39531" x="761.926989" y="20.549427" style="fill: #6b9b17; stroke: #6b9b17"/>
+    </g>
+   </g>
+   <g id="patch_14">
+    <path d="M 439.185625 213.64
+L 439.185625 7.2
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 439.185625 213.64
+L 777.295625 213.64
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf26e3f0af0">
+   <rect x="46.965625" y="7.2" width="338.11" height="206.44"/>
+  </clipPath>
+  <clipPath id="pb3bd853e8f">
+   <rect x="439.185625" y="7.2" width="338.11" height="206.44"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><div class="grid"><div class="scroll"><table class=""><thead><tr><th>Passage</th><th>Eager ms</th><th>Hybrid ms</th><th>Speedup</th></tr></thead><tbody><tr><td>Short</td><td>69.74</td><td>33.88</td><td>2.06×</td></tr><tr><td>Medium</td><td>110.82</td><td>73.17</td><td>1.51×</td></tr><tr><td>Long</td><td>264.55</td><td>143.71</td><td>1.84×</td></tr></tbody></table></div><div class="scroll"><table class=""><thead><tr><th>Text to complete audio</th><th>Eager ms</th><th>Served ms</th></tr></thead><tbody><tr><td>Short</td><td>75.62</td><td>40.04</td></tr><tr><td>Medium</td><td>115.02</td><td>82.04</td></tr><tr><td>Long</td><td>268.27</td><td>158.22</td></tr></tbody></table></div></div>
+    <h3>Serving concurrency sweep</h3><div class="scroll"><table class=""><thead><tr><th>Concurrency</th><th>Requests</th><th>Errors</th><th>Requests/s</th><th>Audio-s/s</th><th>p50 ms</th><th>p95 ms</th><th>p99 ms</th></tr></thead><tbody><tr><td>1</td><td>96</td><td>0</td><td>10.93</td><td>122.90</td><td>79.04</td><td>167.76</td><td>178.67</td></tr><tr><td>2</td><td>96</td><td>0</td><td>14.67</td><td>164.98</td><td>115.49</td><td>248.72</td><td>252.35</td></tr><tr><td>4</td><td>96</td><td>0</td><td>14.80</td><td>166.42</td><td>227.86</td><td>485.45</td><td>509.50</td></tr><tr><td>8</td><td>96</td><td>0</td><td>14.90</td><td>167.55</td><td>461.92</td><td>908.01</td><td>951.44</td></tr><tr><td>16</td><td>192</td><td>0</td><td>14.94</td><td>168.01</td><td>1056.96</td><td>1354.73</td><td>1401.03</td></tr><tr><td>32</td><td>384</td><td>0</td><td>14.85</td><td>167.06</td><td>2086.67</td><td>2537.95</td><td>2682.05</td></tr></tbody></table></div>
+    <h3>Sustained serving, concurrency 4</h3>
+    <p><strong>14.99 requests/s</strong> · 168.55 audio-seconds/s ·
+    456 successful requests / 30.427 seconds · 0 errors.</p>
+    <p>p50 229.50 ms · p95 480.57 ms · p99 488.95 ms · maximum 601.14 ms.</p>
+    <p>Quality gate: <strong class="pass">PASS</strong>.
+    Maximum absolute duration change: 0.254%.</p>
+    <details><summary>Inspect all 24 paired transcripts and durations</summary><div class="scroll"><table class="transcripts"><thead><tr><th>Case</th><th>Reference</th><th>Eager ASR</th><th>Served ASR</th><th>Duration change</th></tr></thead><tbody><tr><td>100</td><td>Please send fifteen tickets, not fifty.</td><td>Please send 15 tickets, not 50.</td><td>Please send 15 tickets, not 50.</td><td>+0.000%</td></tr><tr><td>101</td><td>Did you book the blue room or the green room?</td><td>Did you book the blue room or the green room?</td><td>Did you book the blue room or the green room?</td><td>+0.000%</td></tr><tr><td>102</td><td>The parcel weighs three and a half kilograms.</td><td>The parcel weighs three and a half kilograms.</td><td>The parcel weighs three and a half kilograms.</td><td>+0.000%</td></tr><tr><td>103</td><td>Your refund should arrive within seven working days.</td><td>Your refund should arrive within seven working days.</td><td>Your refund should arrive within seven working days.</td><td>+0.000%</td></tr><tr><td>104</td><td>Aarav and Meera are travelling from Pune to Chennai.</td><td>Arav and Mira are traveling from Pune to Chennai.</td><td>Arav and Mira are traveling from Pune to Chennai.</td><td>+0.000%</td></tr><tr><td>105</td><td>Turn left after the pharmacy, then cross the bridge.</td><td>Turn left after the pharmacy, then cross the bridge.</td><td>Turn left after the pharmacy, then cross the bridge.</td><td>+0.000%</td></tr><tr><td>106</td><td>She whispered, Are you sure this is the right key?</td><td>She whispered, are you sure this is the right key?</td><td>She whispered, are you sure this is the right key?</td><td>+0.000%</td></tr><tr><td>107</td><td>Neither the red switch nor the black switch is connected.</td><td>Neither the red switch nor the black switch is connected.</td><td>Neither the red switch nor the black switch is connected.</td><td>+0.000%</td></tr><tr><td>108</td><td>The afternoon service to Edinburgh has been delayed by twenty minutes. Passengers with connecting tickets should speak to a member of staff.</td><td>The afternoon service to Edinburgh has been delayed by 20 minutes. Passengers with connecting tickets should speak to a member of staff.</td><td>The afternoon service to Edinburgh has been delayed by 20 minutes. Passengers with connecting tickets should speak to a member of staff.</td><td>+0.000%</td></tr><tr><td>109</td><td>We received your payment on Tuesday, but the bank has not confirmed the transfer. Please keep your receipt until the account balance is updated.</td><td>We received your payment on Tuesday, but the bank has not confirmed the transfer. Please keep your receipt until the account balance is updated.</td><td>We received your payment on Tuesday, but the bank has not confirmed the transfer. Please keep your receipt until the account balance is updated.</td><td>+0.000%</td></tr><tr><td>110</td><td>Before starting the experiment, label each bottle and write down the room temperature. Use a clean measuring spoon for every sample.</td><td>Before starting the experiment, label each bottle and write down the room temperature. Use a clean measuring spoon for every sample.</td><td>Before starting the experiment, label each bottle and write down the room temperature. Use a clean measuring spoon for every sample.</td><td>+0.000%</td></tr><tr><td>111</td><td>The customer asked for a quiet table near the window. Although the restaurant was busy, the manager found a suitable place within a few minutes.</td><td>The customer asked for a quiet table near the window. Although the restaurant was busy, the manager found a suitable place within a few minutes.</td><td>The customer asked for a quiet table near the window. Although the restaurant was busy, the manager found a suitable place within a few minutes.</td><td>+0.000%</td></tr><tr><td>112</td><td>Ananya will collect the documents in Bengaluru tomorrow morning. Her colleague in Hyderabad will review the signed copies later in the week.</td><td>Ananya will collect the documents in Bengaluru tomorrow morning. Her colleague in Hyderabad will review the signed copies later in the week.</td><td>Ananya will collect the documents in Bengaluru tomorrow morning. Her colleague in Hyderabad will review the signed copies later in the week.</td><td>+0.000%</td></tr><tr><td>113</td><td>Would you prefer to reschedule the meeting, or should we send you a recording? Either option will include the notes and the revised project timetable.</td><td>Would you prefer to reschedule the meeting, or should we send you a recording? Either option will include the notes and the revised project timetable.</td><td>Would you prefer to reschedule the meeting, or should we send you a recording? Either option will include the notes and the revised project timetable.</td><td>+0.000%</td></tr><tr><td>114</td><td>The total is eighty six rupees and fifty paise. You can pay at the counter, request a digital receipt, and collect your order beside the entrance.</td><td>The total is 86 rupees and 50 paisa. You can pay at the counter, request a digital receipt, and collect your order beside the entrance.</td><td>The total is 86 rupees and 50 paisa. You can pay at the counter, request a digital receipt, and collect your order beside the entrance.</td><td>+0.000%</td></tr><tr><td>115</td><td>The first button saves your changes, while the second closes the window. If the connection drops, wait until it returns before trying again.</td><td>The first button saves your changes, while the second closes the window. If the connection drops, wait until it returns before trying again.</td><td>The first button saves your changes, while the second closes the window. If the connection drops, wait until it returns before trying again.</td><td>+0.254%</td></tr><tr><td>116</td><td>At the community garden, Leela showed the visitors how to plant herbs in shallow wooden boxes. She explained that the soil should stay damp without becoming waterlogged. The children chose mint and coriander for their first experiment. Before leaving, everyone wrote a label so they could recognise the young plants when they returned.</td><td>At the community garden, Lila showed the visitors how to plant herbs in shallow wooden boxes. She explained that the soil should stay damp without becoming waterlogged. The children chose mint and coriander for their first experiment. Before leaving, everyone wrote a label so they could recognize the young plants when they returned.</td><td>At the community garden, Lila showed the visitors how to plant herbs in shallow wooden boxes. She explained that the soil should stay damp without becoming waterlogged. The children chose mint and coriander for their first experiment. Before leaving, everyone wrote a label so they could recognize the young plants when they returned.</td><td>+0.000%</td></tr><tr><td>117</td><td>During the rehearsal, the sound engineer noticed a faint echo near the back of the hall. He moved one microphone and asked the musicians to repeat the opening passage. This time, every instrument could be heard clearly. The team saved the settings and checked the recording once more before opening the doors to the audience.</td><td>During the rehearsal, the sound engineer noticed a faint echo near the back of the hall. He moved one microphone and asked the musicians to repeat the opening passage. This time, every instrument could be heard clearly. The team saved the settings and checked the recording once more before opening the doors to the audience.</td><td>During the rehearsal, the sound engineer noticed a faint echo near the back of the hall. He moved one microphone and asked the musicians to repeat the opening passage. This time, every instrument could be heard clearly. The team saved the settings and checked the recording once more before opening the doors to the audience.</td><td>+0.000%</td></tr><tr><td>118</td><td>The family arrived at the station earlier than expected, leaving enough time for breakfast. Their youngest daughter watched the departure board while her brother carried the bags. When the platform number appeared, they followed the signs through the covered walkway. A member of staff helped them find seats together near the middle of the train.</td><td>The family arrived at the station earlier than expected, leaving enough time for breakfast. Their youngest daughter watched the departure board while her brother carried the bags. When the platform number appeared, they followed the signs through the covered walkway. A member of staff helped them find seats together near the middle of the train.</td><td>The family arrived at the station earlier than expected, leaving enough time for breakfast. Their youngest daughter watched the departure board while her brother carried the bags. When the platform number appeared, they followed the signs through the covered walkway. A member of staff helped them find seats together near the middle of the train.</td><td>+0.000%</td></tr><tr><td>119</td><td>The support team reviewed two reports that looked almost identical. In the first case, the customer had entered the wrong delivery date. In the second, the correct date had been changed after the order was confirmed. Keeping those details separate helped the team explain the problem clearly and choose the right solution for each customer.</td><td>The support team reviewed two reports that looked almost identical. In the first case, the customer had entered the wrong delivery date. In the second, the correct date had been changed after the order was confirmed. Keeping those details separate helped the team explain the problem clearly and choose the right solution for each customer.</td><td>The support team reviewed two reports that looked almost identical. In the first case, the customer had entered the wrong delivery date. In the second, the correct date had been changed after the order was confirmed. Keeping those details separate helped the team explain the problem clearly and choose the right solution for each customer.</td><td>+0.000%</td></tr><tr><td>120</td><td>Nikhil organised a reading group for neighbours who wanted to learn about astronomy. They began with the phases of the moon and simple maps of the night sky. On a clear evening, the group met outside with notebooks and a small telescope. Several people were surprised to discover how much they could observe without travelling far from home.</td><td>Nikhil organized a reading group for neighbors who wanted to learn about astronomy. They began with the phases of the moon and simple maps of the night sky. On a clear evening, the group met outside with notebooks and a small telescope. Several people were surprised to discover how much they could observe without traveling far from home.</td><td>Nikhil organized a reading group for neighbors who wanted to learn about astronomy. They began with the phases of the moon and simple maps of the night sky. On a clear evening, the group met outside with notebooks and a small telescope. Several people were surprised to discover how much they could observe without traveling far from home.</td><td>-0.125%</td></tr><tr><td>121</td><td>A useful experiment should make its assumptions clear before any measurements begin. The same inputs should be used for each comparison, and failed attempts should be recorded alongside successful ones. Small differences can become misleading when the conditions change. Careful notes make it easier for another person to repeat the work and understand the result.</td><td>A useful experiment should make its assumptions clear before any measurements begin. The same inputs should be used for each comparison, and failed attempts should be recorded alongside successful ones. Small differences can become misleading when the conditions change. Careful notes make it easier for another person to repeat the work and understand the</td><td>A useful experiment should make its assumptions clear before any measurements begin. The same inputs should be used for each comparison, and failed attempts should be recorded alongside successful ones. Small differences can become misleading when the conditions change. Careful notes make it easier for another person to repeat the work and understand the</td><td>+0.105%</td></tr><tr><td>122</td><td>The shop received thirty boxes in the morning and another thirteen after lunch. Two boxes contained damaged items, so the assistant set them aside for inspection. She counted the remaining stock, checked the delivery note, and called the supplier. By the end of the afternoon, the replacement order had been confirmed and the records were up to date.</td><td>The shop received 30 boxes in the morning and another 13 after lunch. Two boxes contained damaged items, so the assistant set them aside for inspection. She counted the remaining stock, checked the delivery note, and called the supplier. By the end of the afternoon, the replacement order had been confirmed and the records were up to date.</td><td>The shop received 30 boxes in the morning and another 13 after lunch. Two boxes contained damaged items, so the assistant set them aside for inspection. She counted the remaining stock, checked the delivery note, and called the supplier. By the end of the afternoon, the replacement order had been confirmed and the records were up to date.</td><td>+0.000%</td></tr><tr><td>123</td><td>As the storm approached, the caretakers closed the outer gates and checked the windows in every classroom. They moved the books away from the damp wall and placed a bucket beneath a small leak. The building stayed warm throughout the evening. When the rain finally stopped, they walked around the grounds to check for fallen branches.</td><td>As the storm approached, the caretakers closed the outer gates and checked the windows in every classroom. They moved the books away from the damp wall and placed a bucket beneath a small leak. The building stayed warm throughout the evening. When the rain finally stopped, they walked around the grounds to check for fallen branches.</td><td>As the storm approached, the caretakers closed the outer gates and checked the windows in every classroom. They moved the books away from the damp wall and placed a bucket beneath a small leak. The building stayed warm throughout the evening. When the rain finally stopped, they walked around the grounds to check for fallen branches.</td><td>+0.000%</td></tr></tbody></table></div></details>
+    <p class="small">Raw measurements: <a href="heldout/eager.json">eager</a> · <a href="heldout/hybrid.json">hybrid</a> ·
+    <a href="heldout/matrix.json">matrix</a> · <a href="heldout/sustained.json">sustained</a> ·
+    <a href="heldout/quality.json">quality</a> · <a href="heldout/corpus.json">corpus</a>.</p></section><section id="method"><h2>Method and reproduction</h2>
+<h3>Executed providers</h3><div class="scroll"><table class=""><thead><tr><th>Stage</th><th>TensorRT events</th><th>CUDA events</th><th>Cached engines</th></tr></thead><tbody><tr><td>Predictor</td><td>21</td><td>15</td><td>6</td></tr><tr><td>Decoder</td><td>6</td><td>3</td><td>2</td></tr></tbody></table></div>
+<p>A separate profiled pass verified actual TensorRT execution in both stages on three prepared passages, with finite output audio. Profiling was performed after all timed runs; event counts are execution checks, not timing measurements.</p>
+<p>Build the single repository image, apply <code>k8s.yaml</code>, then run the benchmark command in the README. Eager and hybrid run in separate processes while the serving model is unloaded. The model is reloaded before RPC measurements.</p>
+<pre>kubectl -n kokoro exec "$POD" -- python3 -m kokoro_triton.run_benchmarks</pre>
+<p>To repeat the additional corpus, copy its JSON to the pod and pass it to the same runner:</p>
+<pre>kubectl -n kokoro cp results/replication/heldout/corpus.json "$POD:/data/accuracy-corpus.json"
+kubectl -n kokoro exec "$POD" -- python3 -m kokoro_triton.run_benchmarks \
+  --corpus /data/accuracy-corpus.json --out /data/accuracy-heldout</pre>
+<p>Three warmups and eight model measurements per prepared chunk; concurrency 1/2/4/8/16/32; a thirty-second sustained target at concurrency four, including drain time. Eager model timing begins with GPU tensors; hybrid includes input marshalling. The benchmark client runs inside the serving pod using loopback gRPC, including queueing and excluding cluster network latency. Text-to-audio also includes client-side phonemization. All measurements end at complete host audio.</p>
+<p class="small">ASR was rerun on the saved matched WAVs with PyAV 16.1.0 in an isolated package overlay after the unpinned decoder failed. The Dockerfile now includes the same decoder pin; inference dependencies and timed measurements were unchanged.</p>
+<p class="small">These measurements were taken through Kubernetes. Historical results in the parent results directory remain separate. Hardware and infrastructure identifiers are omitted; performance varies by device. See configuration.json and corpus hashes in the summary for the recorded software and workload settings.</p>
+<p><a download="replication-summary.json" href="data:application/json;base64,ewogICJyZWZlcmVuY2UiOiB7CiAgICAicGFzc2FnZXMiOiAxMiwKICAgICJjb3JlX3A1MF9tcyI6IHsKICAgICAgImVhZ2VyIjogewogICAgICAgICJzaG9ydCI6IDY5LjExNjEzODAwMDAyNjcsCiAgICAgICAgIm1lZGl1bSI6IDEwMi41NjE1ODM1MDAwMDUzMywKICAgICAgICAibG9uZyI6IDI0NS41NDg1NTY1MDAwMTE3MwogICAgICB9LAogICAgICAiaHlicmlkIjogewogICAgICAgICJzaG9ydCI6IDMyLjA2MTE1MDQ5OTk5ODgsCiAgICAgICAgIm1lZGl1bSI6IDY3LjUxMDgxODAwMDE4NzEsCiAgICAgICAgImxvbmciOiAxMzkuNDg3OTE2MDAwMTIxCiAgICAgIH0KICAgIH0sCiAgICAicXVhbGl0eSI6IHsKICAgICAgImFzcl9tb2RlbF9yZXZpc2lvbiI6ICJkMWQ3NTFhNWY4MjcxZDQ4MmQxNGNhNTVkOWUyZGVlZWJiYWU1NzdmIiwKICAgICAgImVhZ2VyX3dlciI6IDAuMDI2MTQzNzkwODQ5NjczMjAzLAogICAgICAidHJpdG9uX3dlciI6IDAuMDI2MTQzNzkwODQ5NjczMjAzLAogICAgICAiZWFnZXJfY2VyIjogMC4wMTEzMDg1NjIxOTcwOTIwODMsCiAgICAgICJ0cml0b25fY2VyIjogMC4wMTEzMDg1NjIxOTcwOTIwODMsCiAgICAgICJ3ZXJfZGVsdGEiOiAwLjAsCiAgICAgICJjZXJfZGVsdGEiOiAwLjAsCiAgICAgICJtYXhfYWJzX2R1cmF0aW9uX2RlbHRhX3BlcmNlbnQiOiAwLjI4NjUzMjk1MTI4OTM5NzcsCiAgICAgICJwYXNzZWQiOiB0cnVlCiAgICB9LAogICAgInN1c3RhaW5lZCI6IHsKICAgICAgImNvbmN1cnJlbmN5IjogNCwKICAgICAgImVsYXBzZWRfc2Vjb25kcyI6IDMwLjE4Nzc2MDU2NjAwMDE4LAogICAgICAiY29tcGxldGVkIjogNDgyLAogICAgICAiZXJyb3JzIjogMCwKICAgICAgInJlcXVlc3RzX3Blcl9zZWNvbmQiOiAxNS45NjY3MzU4ODc3NTEzNDgsCiAgICAgICJhdWRpb19zZWNvbmRzX3Blcl9zZWNvbmQiOiAxNjYuNjU1MjkwMjc5MDA5NjIsCiAgICAgICJsYXRlbmN5X21zIjogewogICAgICAgICJwNTAiOiAyMzguMDA2MjA2MDAwMTM2NDQsCiAgICAgICAgInA5NSI6IDQ0My4zOTA2MTI3NTAwNTYzMywKICAgICAgICAicDk5IjogNDUxLjkzNDk4MzA1MDAyMzIsCiAgICAgICAgIm1heCI6IDQ5MC4wNjI3OTE5OTk4ODk2NwogICAgICB9CiAgICB9LAogICAgImNvcnB1c19zaGEyNTYiOiAiODEzNzJkZmQ4ZjRlZDlmNGRiZjM0MmE0Mzg3NjM5ZTczZGIyZGFjNDQ4ZTE2MTI3YmM3MmRjNWVjNTg4ZThlOSIKICB9LAogICJoZWxkb3V0IjogewogICAgInBhc3NhZ2VzIjogMjQsCiAgICAiY29yZV9wNTBfbXMiOiB7CiAgICAgICJlYWdlciI6IHsKICAgICAgICAic2hvcnQiOiA2OS43MzkxMTA5OTk5ODk4NiwKICAgICAgICAibWVkaXVtIjogMTEwLjgyMjg5ODUwMDAzMjM1LAogICAgICAgICJsb25nIjogMjY0LjU0NTM4ODk5OTk3NzE1CiAgICAgIH0sCiAgICAgICJoeWJyaWQiOiB7CiAgICAgICAgInNob3J0IjogMzMuODgwOTQ3NDk5OTM3OTc0LAogICAgICAgICJtZWRpdW0iOiA3My4xNzM3Mjk5OTk4OTQwMiwKICAgICAgICAibG9uZyI6IDE0My43MTE3OTM5OTk5NTUyNgogICAgICB9CiAgICB9LAogICAgInF1YWxpdHkiOiB7CiAgICAgICJhc3JfbW9kZWxfcmV2aXNpb24iOiAiZDFkNzUxYTVmODI3MWQ0ODJkMTRjYTU1ZDllMmRlZWViYmFlNTc3ZiIsCiAgICAgICJlYWdlcl93ZXIiOiAwLjAyNTYwNDU1MTkyMDM0MTM5MywKICAgICAgInRyaXRvbl93ZXIiOiAwLjAyNTYwNDU1MTkyMDM0MTM5MywKICAgICAgImVhZ2VyX2NlciI6IDAuMDE1NTQ2NTE5OTcxMjk4NzMyLAogICAgICAidHJpdG9uX2NlciI6IDAuMDE1NTQ2NTE5OTcxMjk4NzMyLAogICAgICAid2VyX2RlbHRhIjogMC4wLAogICAgICAiY2VyX2RlbHRhIjogMC4wLAogICAgICAibWF4X2Fic19kdXJhdGlvbl9kZWx0YV9wZXJjZW50IjogMC4yNTM4MDcxMDY1OTg5OTExLAogICAgICAicGFzc2VkIjogdHJ1ZQogICAgfSwKICAgICJzdXN0YWluZWQiOiB7CiAgICAgICJjb25jdXJyZW5jeSI6IDQsCiAgICAgICJlbGFwc2VkX3NlY29uZHMiOiAzMC40MjY3MTU5MDUwMDAwMzcsCiAgICAgICJjb21wbGV0ZWQiOiA0NTYsCiAgICAgICJlcnJvcnMiOiAwLAogICAgICAicmVxdWVzdHNfcGVyX3NlY29uZCI6IDE0Ljk4NjgyOTM4NDUzNjU0NSwKICAgICAgImF1ZGlvX3NlY29uZHNfcGVyX3NlY29uZCI6IDE2OC41NTQ5OTY3MzQyMDk0NSwKICAgICAgImxhdGVuY3lfbXMiOiB7CiAgICAgICAgInA1MCI6IDIyOS41MDQxNzc1MDAwNzU0NiwKICAgICAgICAicDk1IjogNDgwLjU3Mjc2OTQ5OTk4NTk1LAogICAgICAgICJwOTkiOiA0ODguOTQ3Njg0Mjk5OTg5NzYsCiAgICAgICAgIm1heCI6IDYwMS4xMzcxNTE5OTk4NjQ3CiAgICAgIH0KICAgIH0sCiAgICAiY29ycHVzX3NoYTI1NiI6ICI3YTdhNmU0NTQyOWFlMzMyMjJmNWViZGU4OTZlZGQzYmQwZTg1OGMxMDEzYTM0NGUwMTBhMjVjN2EwNDg0NmQ5IgogIH0sCiAgImNvbmZpZ3VyYXRpb24iOiB7CiAgICAiZXhlY3V0aW9uIjogIkt1YmVybmV0ZXMgcG9kOyBsb29wYmFjayBnUlBDIGNsaWVudCIsCiAgICAicnVuX2RhdGUiOiAiMjAyNi0xMi0wOCIsCiAgICAid29ya2VycyI6IDIsCiAgICAibXBzIjogdHJ1ZSwKICAgICJ3b3Jrc3BhY2VfbWliIjogNDA5NiwKICAgICJjcHVfdGhyZWFkc19wZXJfc2Vzc2lvbiI6IDEsCiAgICAidG9rZW5zX3JhbmdlIjogWwogICAgICA0LAogICAgICA1MDAKICAgIF0sCiAgICAiZHVyYXRpb25fZnJhbWVzX3JhbmdlIjogWwogICAgICA0LAogICAgICAyMDAwCiAgICBdLAogICAgInNhbXBsZV9yYXRlIjogMjQwMDAsCiAgICAidm9pY2VzIjogWwogICAgICAiYWZfaGVhcnQiLAogICAgICAiYW1fbWljaGFlbCIKICAgIF0sCiAgICAic3BlZWQiOiAxLjAsCiAgICAiZ3JhcGhfZHR5cGUiOiAiZmxvYXQzMiIsCiAgICAibHN0bV9leGVjdXRpb24iOiAiQ1VEQS9jdUROTiIsCiAgICAic3ViZ3JhcGhfZXhlY3V0aW9uIjogIlRlbnNvclJUIiwKICAgICJiYXNlX2ltYWdlIjogIm52Y3IuaW8vbnZpZGlhL3RyaXRvbnNlcnZlcjoyNS4wMy1weTMiLAogICAgImJhc2VfaW1hZ2VfZGlnZXN0IjogInNoYTI1Njo1MTdjMDY5ZDM3MzI3ODgzNzE1YmI1NDhlNWRiNTJlYmQ1YmVhZDBmYWZmYjlhZGQzZjJlYjhhYTJiODFhMDQ3IiwKICAgICJzb3VyY2VzIjogewogICAgICAiZWFnZXJfcmV2aXNpb24iOiAiZjNmZjM1NzE3OTFlMzk2MTFkMzFjMzgxZTNhNDFhM2FmMDdiNDk4NyIsCiAgICAgICJvbm54X3JldmlzaW9uIjogIjQ3MTU5MTViYzFhNGFmNjgzY2ViODI2YTJkMzY1ZDU5ZWM2NjZkMTMiLAogICAgICAib25ueF9zaGEyNTYiOiAiODlhYmQ1Y2MyNDEzMGEwZTNiOTA0N2E2YzA4YWI0Y2RlNWJmNWY4M2M5MmFhY2MwMmNmZmMwMDg0ZmMzZWJmYSIsCiAgICAgICJhc3JfcmV2aXNpb24iOiAiZDFkNzUxYTVmODI3MWQ0ODJkMTRjYTU1ZDllMmRlZWViYmFlNTc3ZiIKICAgIH0sCiAgICAic291cmNlX2ZpbGVzX3NoYTI1NiI6IHsKICAgICAgIkRvY2tlcmZpbGUiOiAiMDJmYjc5NmExYTU2NWViN2ZiYzQyM2E1NmNkNjhhYjExOTZhYjU3NDQyN2ViMWM0MDMzNjQ2N2M2ZWUyMjkyZSIsCiAgICAgICJyZXF1aXJlbWVudHMudHh0IjogImIxM2ZiYjY3ZDA2NTQ1NzU2MWFjODdhYmJiYjBlNTMyNDYyNzI2NWZmNzI2YWQyZWE5ODYyZWY5ZWNmM2ZlOWUiLAogICAgICAiazhzLnlhbWwiOiAiZGExYmFiMjZkYTlmYTNjZTM1MjYwYTk3NTA5ZWM0NWNkOTQ3NGYwZGZmZmQyZWMyZDU0Zjc2OTYyYWMxYzE0ZCIsCiAgICAgICJhcHAvZW50cnlwb2ludC5zaCI6ICIzNDRhN2VmZmI4NGYxNjZjMWNjMjQ2NTVlOTY0NGE3YWM1NjhlMzczMDRmYWZmNmY1YTBlNWM3OTQ3MWI0ODdlIiwKICAgICAgImFwcC9rb2tvcm9fdHJpdG9uL19faW5pdF9fLnB5IjogIjMzYjNmZjVjNTQxYjcyZDhkZmY0MTQ4MWJkZjk3NjFkMTNlZjBmNjIxMzA2MjI4ZWMzNmQ5Yzg2MTFlMjJmZmEiLAogICAgICAiYXBwL2tva29yb190cml0b24vYmVuY2htYXJrLnB5IjogIjhmODg4MWVlMDg0NTFhMzgyMzE4ZDlhZjE0MzVjNmI3M2ZmN2VkNWJiN2VhOWI4OGEwNDViODM0YmQ4NjliYzIiLAogICAgICAiYXBwL2tva29yb190cml0b24vYm9vdHN0cmFwLnB5IjogIjcyODM0ZmYxZTc1ZjAzZTMzYjI0Mjk0NjFlYTVhMTQ2MzFjMzdlYmQxY2U2NTdhYThkY2E4YTAzNjY0MDFhYzQiLAogICAgICAiYXBwL2tva29yb190cml0b24vY2FjaGUucHkiOiAiZTE5MWE3ODI1NzcyN2MzZWFlNWYyNDY2NDYxY2U1YTdiZDNhNjM1OWYxMzRkN2VjZTQ3ZDRhOWMyZTcyMTAwNiIsCiAgICAgICJhcHAva29rb3JvX3RyaXRvbi9jbGllbnQucHkiOiAiODEyMzZkNWViYjkyODY5NTA5NWU3YjhmODNjZjE5ODJjYTcxZmIyYzc3ZTY1ZmVhNTI4YjIwOTk2OTZmMzBiNyIsCiAgICAgICJhcHAva29rb3JvX3RyaXRvbi9jb250cmFjdC5weSI6ICJlMmJhOTNhZGIxZGUwYzk5YmM2YzY5OThiNTliNGVjYjE5ZjljZjA1NTI5MjMwYTg0ZTZmY2ExNjJmOGE3MzY3IiwKICAgICAgImFwcC9rb2tvcm9fdHJpdG9uL2dyYXBocy5weSI6ICJkM2IxNWY4ODkwZWEzM2ZmOGIzNDQzNmRlZDU4NGI0YzIwMTU1ZjkwMGUxOTIxM2I1MTNlMTExY2JlMTE5NWQ3IiwKICAgICAgImFwcC9rb2tvcm9fdHJpdG9uL3ByZXBhcmUucHkiOiAiZGM1ODJkNzE5Nzc3NjllMjc2ZGIwMjdmYjU3YWI5MWVlMmRkZjIxZmU4ODVjOGZhZGVkMDA3MGI4NGZiODIxYyIsCiAgICAgICJhcHAva29rb3JvX3RyaXRvbi9xdWFsaXR5LnB5IjogImYwNGE1NjIyZjg2MTdiZmRhM2EyMTBhYjgwNGRjZTg3OWM1YTc5Yjc1ZjYwNmMxM2I0ODNmNTNhYTAyMTBmMzUiLAogICAgICAiYXBwL2tva29yb190cml0b24vcnVuX2JlbmNobWFya3MucHkiOiAiMGNhZTdjZWQ1NTBmMTFhYTRhZDNjZTlhOGU2NDMxZTNlNWE5YmI3ZWYwYzAwMWI0MjAxMDZkYTQwYTliZGNhNyIsCiAgICAgICJhcHAva29rb3JvX3RyaXRvbi9ydW50aW1lLnB5IjogIjJlZTI3YjhmZmQ3YTc0MjlmN2M5Yzc5MTQzMTU3OTdhYzUwMTUyYzk2ZTFiMzUwMjIzZmE1ZGU3ZWEyYTk4NGEiLAogICAgICAiYXBwL2tva29yb190cml0b24vc2V0dGluZ3MucHkiOiAiZTkyMzhlYTJhOGI3M2VkZDZkNzY4ZDUxODQ4Mzc1MzU5OGQ0OWZmMzQwOTIyOTA4MDBjMjgzYzM5ZWM3MDE3MiIsCiAgICAgICJhcHAva29rb3JvX3RyaXRvbi90cml0b25fbW9kZWwucHkiOiAiODMyOTA5YzJkNWFlMWMxY2I0YTQ1NWJkOWYyNjE4Yzc5NmNmM2FhZjU1NTQxYmQzZDJlOGE5YTk0Yzc1NGU0ZCIsCiAgICAgICJhcHAvdGV4dHMuanNvbiI6ICI4MTM3MmRmZDhmNGVkOWY0ZGJmMzQyYTQzODc2MzllNzNkYjJkYWM0NDhlMTYxMjdiYzcyZGM1ZWM1ODhlOGU5IgogICAgfSwKICAgICJxdWFsaXR5X2dhdGUiOiB7CiAgICAgICJtYXhfd2VyX2RlbHRhIjogMC4wLAogICAgICAibWF4X2Nlcl9kZWx0YSI6IDAuMCwKICAgICAgIm1heF9hYnNfZHVyYXRpb25fZGVsdGFfcGVyY2VudCI6IDEuMAogICAgfSwKICAgICJ2YWxpZGF0aW9uIjogewogICAgICAidW5pdF90ZXN0c19wYXNzZWQiOiAxMiwKICAgICAgInJ1ZmZfY2hlY2siOiB0cnVlLAogICAgICAicnVmZl9mb3JtYXQiOiB0cnVlLAogICAgICAic2hlbGxfc3ludGF4IjogdHJ1ZQogICAgfSwKICAgICJjb250YWluZXJfbWVtb3J5X3JlcXVlc3QiOiAiMTJHaSIsCiAgICAiY29udGFpbmVyX21lbW9yeV9saW1pdCI6ICIxMkdpIiwKICAgICJjb250YWluZXJfY3B1X3JlcXVlc3QiOiAiMiIsCiAgICAiY29udGFpbmVyX2NwdV9saW1pdCI6ICIxNiIsCiAgICAicXVhbGl0eV9leGVjdXRpb25fbm90ZSI6ICJBU1Igd2FzIHJlcnVuIG9uIHRoZSBzYXZlZCBtYXRjaGVkIFdBVnMgd2l0aCBQeUFWIDE2LjEuMCBpbiBhbiBpc29sYXRlZCBwYWNrYWdlIG92ZXJsYXkgYWZ0ZXIgdGhlIHVucGlubmVkIGRlY29kZXIgZmFpbGVkLiBUaGUgRG9ja2VyZmlsZSBub3cgaW5jbHVkZXMgdGhlIHNhbWUgZGVjb2RlciBwaW47IGluZmVyZW5jZSBkZXBlbmRlbmNpZXMgYW5kIHRpbWVkIG1lYXN1cmVtZW50cyB3ZXJlIHVuY2hhbmdlZC4iLAogICAgInJ1bnRpbWVfcGFja2FnZXMiOiB7CiAgICAgICJudW1weSI6ICIxLjI2LjQiLAogICAgICAidG9yY2giOiAiMi43LjArY3UxMjgiLAogICAgICAib25ueCI6ICIxLjE4LjAiLAogICAgICAib25ueHJ1bnRpbWUtZ3B1IjogIjEuMjIuMCIsCiAgICAgICJjdXB5LWN1ZGExMngiOiAiMTMuNC4xIiwKICAgICAgImtva29ybyI6ICIwLjkuNCIsCiAgICAgICJtaXNha2kiOiAiMC45LjQiLAogICAgICAic3BhY3kiOiAiMy44LjE4IiwKICAgICAgImVuLWNvcmUtd2ViLXNtIjogIjMuOC4wIiwKICAgICAgInRyYW5zZm9ybWVycyI6ICI0LjUxLjMiLAogICAgICAicGhvbmVtaXplci1mb3JrIjogIjMuMy4yIiwKICAgICAgImh1Z2dpbmdmYWNlLWh1YiI6ICIwLjM0LjQiLAogICAgICAidHJpdG9uY2xpZW50IjogIjIuNzQuMCIKICAgIH0sCiAgICAiYXNyX3BhY2thZ2VzIjogewogICAgICAiZmFzdGVyLXdoaXNwZXIiOiAiMS4yLjEiLAogICAgICAiY3RyYW5zbGF0ZTIiOiAiNC45LjIiLAogICAgICAiaml3ZXIiOiAiNC4wLjAiLAogICAgICAib25ueHJ1bnRpbWUiOiAiMS4yMi4wIiwKICAgICAgImF2IjogIjE2LjEuMCIKICAgIH0sCiAgICAicHJvdmlkZXJfdmVyaWZpY2F0aW9uIjogewogICAgICAiY2hlY2tlZF9jaHVua3MiOiAzLAogICAgICAiYWxsX2F1ZGlvX2Zpbml0ZSI6IHRydWUsCiAgICAgICJzdGFnZXMiOiB7CiAgICAgICAgInByZWRpY3RvciI6IHsKICAgICAgICAgICJleGVjdXRlZF9wcm92aWRlcl9ldmVudHMiOiB7CiAgICAgICAgICAgICJUZW5zb3JydEV4ZWN1dGlvblByb3ZpZGVyIjogMjEsCiAgICAgICAgICAgICJDVURBRXhlY3V0aW9uUHJvdmlkZXIiOiAxNQogICAgICAgICAgfSwKICAgICAgICAgICJlbmdpbmVfZmlsZXMiOiA2LAogICAgICAgICAgImxzdG1fZXhlY3V0ZWRfcHJvdmlkZXJfZXZlbnRzIjogewogICAgICAgICAgICAiQ1VEQUV4ZWN1dGlvblByb3ZpZGVyIjogMTUKICAgICAgICAgIH0KICAgICAgICB9LAogICAgICAgICJkZWNvZGVyIjogewogICAgICAgICAgImV4ZWN1dGVkX3Byb3ZpZGVyX2V2ZW50cyI6IHsKICAgICAgICAgICAgIlRlbnNvcnJ0RXhlY3V0aW9uUHJvdmlkZXIiOiA2LAogICAgICAgICAgICAiQ1VEQUV4ZWN1dGlvblByb3ZpZGVyIjogMwogICAgICAgICAgfSwKICAgICAgICAgICJlbmdpbmVfZmlsZXMiOiAyLAogICAgICAgICAgImxzdG1fZXhlY3V0ZWRfcHJvdmlkZXJfZXZlbnRzIjogewogICAgICAgICAgICAiQ1VEQUV4ZWN1dGlvblByb3ZpZGVyIjogMwogICAgICAgICAgfQogICAgICAgIH0KICAgICAgfQogICAgfSwKICAgICJiZW5jaG1hcmtfaW1hZ2VfY29uZmlnX2RpZ2VzdCI6ICJzaGEyNTY6ZmFhYTY0ZjRmOWYzYzg3NGM5N2IzYWMwZDg3NWI2NDhhYTcxZWM0NmMxYWI0Njk4NDQzMTY5ZDg0NzE0Yzg2NyIsCiAgICAiZmluYWxfYnVpbGRfaW1hZ2VfY29uZmlnX2RpZ2VzdCI6ICJzaGEyNTY6ZTU1NjAxMWQzNGI2MjhkNzUzYTYwMmFiMDVmNWU5ZjdlODcyODI1NDAwY2ZiY2JkZjk0MDY2NWYxMGNkMTEwYyIsCiAgICAiZmluYWxfYnVpbGRfZGVjb2Rlcl9zbW9rZSI6IHsKICAgICAgImF2IjogIjE2LjEuMCIsCiAgICAgICJmYXN0ZXItd2hpc3BlciI6ICIxLjIuMSIsCiAgICAgICJjdHJhbnNsYXRlMiI6ICI0LjkuMiIsCiAgICAgICJkZWNvZGVkX3NhbXBsZXMiOiAxNDUyMDAsCiAgICAgICJzYW1wbGVfcmF0ZSI6IDE2MDAwCiAgICB9LAogICAgImJlbmNobWFya19kb2NrZXJmaWxlX3NoYTI1Nl9iZWZvcmVfYXNyX3BpbiI6ICI1N2IyOWQ0Nzk2ZmM0NTgyYjg4MGZiZmUxMGY4NTc4YTUxYzQ0YzFlY2IxNTM2ZTJmZTlkYmMzOTk3NzliZjQwIiwKICAgICJrdWJlcm5ldGVzX3ZlcnNpb24iOiAidjEuMzcuMytrM3MxIiwKICAgICJudmlkaWFfZGV2aWNlX3BsdWdpbl92ZXJzaW9uIjogInYwLjIwLjIiCiAgfSwKICAid29ya2VyX3R1bmluZ19hdF9jb25jdXJyZW5jeTQiOiBbCiAgICB7CiAgICAgICJ3b3JrZXJzIjogMSwKICAgICAgImNvbmN1cnJlbmN5IjogNCwKICAgICAgImVsYXBzZWRfc2Vjb25kcyI6IDcuNzk5OTcyMTE4MDAwMDI4LAogICAgICAiY29tcGxldGVkIjogOTYsCiAgICAgICJlcnJvcnMiOiAwLAogICAgICAicmVxdWVzdHNfcGVyX3NlY29uZCI6IDEyLjMwNzczNjMwMzExNTgwMywKICAgICAgImF1ZGlvX3NlY29uZHNfcGVyX3NlY29uZCI6IDEyOC44NDY2MTQ0MjMyNDM1NSwKICAgICAgImxhdGVuY3lfbXMiOiB7CiAgICAgICAgInA1MCI6IDI3My41MDM0Mzg1MDAwMjksCiAgICAgICAgInA5NSI6IDU2MS40OTcxMTc0OTk5ODIzLAogICAgICAgICJwOTkiOiA1NjcuMjM5OTY3NjQ5OTQ4MSwKICAgICAgICAibWF4IjogNTY4LjU0OTM4Mzk5OTk5MzYKICAgICAgfQogICAgfSwKICAgIHsKICAgICAgIndvcmtlcnMiOiAyLAogICAgICAiY29uY3VycmVuY3kiOiA0LAogICAgICAiZWxhcHNlZF9zZWNvbmRzIjogNi4wMDA1MzQ3NjQ5OTk4ODQsCiAgICAgICJjb21wbGV0ZWQiOiA5NiwKICAgICAgImVycm9ycyI6IDAsCiAgICAgICJyZXF1ZXN0c19wZXJfc2Vjb25kIjogMTUuOTk4NTc0MDg3MDg4MzYzLAogICAgICAiYXVkaW9fc2Vjb25kc19wZXJfc2Vjb25kIjogMTY3LjQ4NTA3MjQ3NDIwNjMsCiAgICAgICJsYXRlbmN5X21zIjogewogICAgICAgICJwNTAiOiAyMDkuNTU0OTAyNTAwMDMwOTUsCiAgICAgICAgInA5NSI6IDQzNi4wNzg1MDUwMDAwNjg2LAogICAgICAgICJwOTkiOiA0NDguNTU3MTc3MjQ5OTYxMDYsCiAgICAgICAgIm1heCI6IDQ1OS4xODQxNjY5OTk4NzU3NAogICAgICB9CiAgICB9CiAgXQp9Cg==">Download summary JSON</a> ·
+<a download="replication-matrix.csv" href="data:text/csv;base64,Y29ycHVzLGNvbmN1cnJlbmN5LGVsYXBzZWRfc2Vjb25kcyxjb21wbGV0ZWQsZXJyb3JzLHJlcXVlc3RzX3Blcl9zZWNvbmQsYXVkaW9fc2Vjb25kc19wZXJfc2Vjb25kLHA1MF9tcyxwOTVfbXMscDk5X21zLG1heF9tcwpyZWZlcmVuY2UsMSw4LjI2Mjk0MjYyOTk5OTk5OCw5NiwwLDExLjYxODEzNzA2MDY5NTA1LDEyMS42MjczNzIzNTQxNTEzLDcyLjIxOTk3NzAwMDAzMTU4LDE2My4xMzE0NjM1MDAwMDgwNywxNzAuMTU4NjEwMzAwMTU0NTgsMTcxLjk1Mzc5MzAwMDA1Njk4CnJlZmVyZW5jZSwyLDYuMDY1OTU3NTYxMDAwMDA1LDk2LDAsMTUuODI2MDI1NjU3ODgwNDUyLDE2NS42Nzg3MDYxMDU5MzYsMTA2LjIzNTcwODQ5OTk4MDMyLDIzNS4yNTc0NDYyNDk5ODg4LDI1Ny41MTUwMTc1NTAwMTk4LDI2My4zMTgxNzg5OTk5NTI2CnJlZmVyZW5jZSw0LDUuOTk2Mzc5MjczMDAwMDAyLDk2LDAsMTYuMDA5NjYxMTAyMDM1NDksMTY3LjYwMTEzOTY2MTkzNDA3LDIwOC4xMzgyMTA1MDAwMTAyNSw0NDcuMjk4NjE3MjUwMDU1NSw0NTAuODc2MTY1MjQ5OTI4OCw0NTcuNzk0NTQ1MDAwMDY5OApyZWZlcmVuY2UsOCw2LjEyMTY2MTEyMjk5OTk2Nyw5NiwwLDE1LjY4MjAxODAxMjk0LDE2NC4xNzExMjYwNzI5NjU2NSw0OTYuNzQ2MDkxNDk5OTcxOTUsNjYwLjYzMTQyMzI0OTk4MTMsNjc3LjQ1ODIwNDc0OTkyOCw2ODUuNTI4OTA1OTk5OTQ1CnJlZmVyZW5jZSwxNiwxMS45Njc4ODIyOTIwMDAwMTMsMTkyLDAsMTYuMDQyOTM4NTM0NjA5NjkzLDE2Ny45NDk1MTI3ODQxOTUyNCw5NDcuNzkxMTM3MDAwMDgxMSwxMTc5Ljc5MTc4NjE0OTk0LDEyMzkuOTQ2NTc1MjcwMDAwNywxMjcwLjgzMjkxMTk5OTgzMjUKcmVmZXJlbmNlLDMyLDIzLjc0NDEyNjI0NDk5OTk2LDM4NCwwLDE2LjE3MjQyMDc1MTA0MjA3LDE2OS4zMDUwMjk3Mzc0NzE2NywxOTc1LjQ4NjM2MDk5OTk4MDIsMjEyNi45NDYwNzUyMDAwNDQsMjE3My4wNjg1MjY0MjAwNTIsMjE4MS4zODIxNjQwMDAwNjk3CmhlbGRvdXQsMSw4Ljc4NTA3MTkyOTAwMDE5Niw5NiwwLDEwLjkyNzYyODIyODQxNTE0MSwxMjIuOTAxNjY4NzMxNDU2NTQsNzkuMDQxMjcyOTk5OTE2MTUsMTY3Ljc2NDIwMDI1MDA3NjEsMTc4LjY3MjYzOTM0OTk1MjA4LDE3OS43Njc2MTYwMDAxNjI5CmhlbGRvdXQsMiw2LjU0NDM1NzY3NDAwMDEzOSw5NiwwLDE0LjY2OTEyNDg4MzE2Mzg5LDE2NC45ODE4MTM5MjAzMzM4OCwxMTUuNDk0ODg3NTAwMDYyNzYsMjQ4LjcyMzA4OTc1MDAwMTI0LDI1Mi4zNDc2MzE2OTk5NDQ5NCwyNTIuNTEzNzgwOTk5ODM0MTMKaGVsZG91dCw0LDYuNDg3OTkwODIzMDAwMDE4LDk2LDAsMTQuNzk2NTY4NDAxMzcyOTg5LDE2Ni40MTUxNTUyMzkxOTE4NSwyMjcuODYyMTIxNTAwMDM4NDgsNDg1LjQ0NjYwMjUwMDAxOTI1LDUwOS40OTY0NDI3NDk4MjExNCw1MjEuODA5NjU0MDAwMjA4CmhlbGRvdXQsOCw2LjQ0MzkyOTU3ODAwMDA1Miw5NiwwLDE0Ljg5Nzc0MTk1MDQ2Mjg4OSwxNjcuNTUzMDQxNDk5MTEyMyw0NjEuOTIxNDEzNTAwMDIyLDkwOC4wMTQ0NzYwMDAwMDUzLDk1MS40NDEyNzMzNDk5NjI0LDk3NS4yMjgwMjU5OTk5Njc5CmhlbGRvdXQsMTYsMTIuODUyODU4NjE1MDAwMDYsMTkyLDAsMTQuOTM4MzExMDU5OTE2NjIsMTY4LjAwOTMxNzIwMTk5OTc1LDEwNTYuOTYzNDE4NTAwMDA0LDEzNTQuNzMyMzQ5NTAwMDM0LDE0MDEuMDMwNzA1OTk5ODY1LDE1MTAuOTkwMDE0MDAwMDcxOApoZWxkb3V0LDMyLDI1Ljg1MjM4ODg1NTAwMDA3MiwzODQsMCwxNC44NTM1NTk2NTE4MjgxMiwxNjcuMDU2MTI4NzA5MTU0MzYsMjA4Ni42Njg1MTc0OTk5MDIsMjUzNy45NDg2MzgzMDAwMDg1LDI2ODIuMDQ4MzM5MTQ5OTAyLDI4MTcuNDI1MTE2OTk5ODU3Cg==">Download matrix CSV</a></p></section>
+<footer>Charts, tables, and summary downloads work offline. <a href="../../README.md">Repository README</a></footer></main></body></html>

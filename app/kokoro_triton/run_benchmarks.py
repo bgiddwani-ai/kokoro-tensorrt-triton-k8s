@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 
-def run(output, url):
+def run(output, url, corpus=None):
     import tritonclient.grpc as grpc
 
     output.mkdir(parents=True, exist_ok=True)
@@ -22,6 +22,7 @@ def run(output, url):
         .split("=", 1)
     )
     environment["KOKORO_ENGINE_CACHE"] = shlex.split(cache)[0]
+    corpus_arguments = ["--corpus", str(corpus)] if corpus is not None else []
 
     def benchmark(backend, *arguments):
         subprocess.run(
@@ -33,6 +34,7 @@ def run(output, url):
                 backend,
                 "--url",
                 url,
+                *corpus_arguments,
                 *arguments,
             ],
             env=environment,
@@ -87,6 +89,7 @@ def run(output, url):
             os.getenv("KOKORO_QUALITY_PYTHON", sys.executable),
             "-m",
             "kokoro_triton.quality",
+            *corpus_arguments,
             "--eager-dir",
             str(output / "eager-audio"),
             "--triton-dir",
@@ -104,11 +107,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=Path("/data/benchmark"))
     parser.add_argument("--url", default="localhost:8001")
+    parser.add_argument("--corpus", type=Path, help="Optional JSON text corpus")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     with (args.out / ".benchmark.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        run(args.out, args.url)
+        run(args.out, args.url, args.corpus)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,245 @@
+{
+  "reference": {
+    "passages": 12,
+    "core_p50_ms": {
+      "eager": {
+        "short": 69.1161380000267,
+        "medium": 102.56158350000533,
+        "long": 245.54855650001173
+      },
+      "hybrid": {
+        "short": 32.0611504999988,
+        "medium": 67.5108180001871,
+        "long": 139.487916000121
+      }
+    },
+    "quality": {
+      "asr_model_revision": "d1d751a5f8271d482d14ca55d9e2deeebbae577f",
+      "eager_wer": 0.026143790849673203,
+      "triton_wer": 0.026143790849673203,
+      "eager_cer": 0.011308562197092083,
+      "triton_cer": 0.011308562197092083,
+      "wer_delta": 0.0,
+      "cer_delta": 0.0,
+      "max_abs_duration_delta_percent": 0.2865329512893977,
+      "passed": true
+    },
+    "sustained": {
+      "concurrency": 4,
+      "elapsed_seconds": 30.18776056600018,
+      "completed": 482,
+      "errors": 0,
+      "requests_per_second": 15.966735887751348,
+      "audio_seconds_per_second": 166.65529027900962,
+      "latency_ms": {
+        "p50": 238.00620600013644,
+        "p95": 443.39061275005633,
+        "p99": 451.9349830500232,
+        "max": 490.06279199988967
+      }
+    },
+    "corpus_sha256": "81372dfd8f4ed9f4dbf342a4387639e73db2dac448e16127bc72dc5ec588e8e9"
+  },
+  "heldout": {
+    "passages": 24,
+    "core_p50_ms": {
+      "eager": {
+        "short": 69.73911099998986,
+        "medium": 110.82289850003235,
+        "long": 264.54538899997715
+      },
+      "hybrid": {
+        "short": 33.880947499937974,
+        "medium": 73.17372999989402,
+        "long": 143.71179399995526
+      }
+    },
+    "quality": {
+      "asr_model_revision": "d1d751a5f8271d482d14ca55d9e2deeebbae577f",
+      "eager_wer": 0.025604551920341393,
+      "triton_wer": 0.025604551920341393,
+      "eager_cer": 0.015546519971298732,
+      "triton_cer": 0.015546519971298732,
+      "wer_delta": 0.0,
+      "cer_delta": 0.0,
+      "max_abs_duration_delta_percent": 0.2538071065989911,
+      "passed": true
+    },
+    "sustained": {
+      "concurrency": 4,
+      "elapsed_seconds": 30.426715905000037,
+      "completed": 456,
+      "errors": 0,
+      "requests_per_second": 14.986829384536545,
+      "audio_seconds_per_second": 168.55499673420945,
+      "latency_ms": {
+        "p50": 229.50417750007546,
+        "p95": 480.57276949998595,
+        "p99": 488.94768429998976,
+        "max": 601.1371519998647
+      }
+    },
+    "corpus_sha256": "7a7a6e45429ae33222f5ebde896edd3bd0e858c1013a344e010a25c7a04846d9"
+  },
+  "configuration": {
+    "execution": "Kubernetes pod; loopback gRPC client",
+    "run_date": "2026-12-08",
+    "workers": 2,
+    "mps": true,
+    "workspace_mib": 4096,
+    "cpu_threads_per_session": 1,
+    "tokens_range": [
+      4,
+      500
+    ],
+    "duration_frames_range": [
+      4,
+      2000
+    ],
+    "sample_rate": 24000,
+    "voices": [
+      "af_heart",
+      "am_michael"
+    ],
+    "speed": 1.0,
+    "graph_dtype": "float32",
+    "lstm_execution": "CUDA/cuDNN",
+    "subgraph_execution": "TensorRT",
+    "base_image": "nvcr.io/nvidia/tritonserver:25.03-py3",
+    "base_image_digest": "sha256:517c069d37327883715bb548e5db52ebd5bead0faffb9add3f2eb8aa2b81a047",
+    "sources": {
+      "eager_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "onnx_revision": "4715915bc1a4af683ceb826a2d365d59ec666d13",
+      "onnx_sha256": "89abd5cc24130a0e3b9047a6c08ab4cde5bf5f83c92aacc02cffc0084fc3ebfa",
+      "asr_revision": "d1d751a5f8271d482d14ca55d9e2deeebbae577f"
+    },
+    "source_files_sha256": {
+      "Dockerfile": "02fb796a1a565eb7fbc423a56cd68ab1196ab574427eb1c40336467c6ee2292e",
+      "requirements.txt": "b13fbb67d065457561ac87abbbb0e5324627265ff726ad2ea9862ef9ecf3fe9e",
+      "k8s.yaml": "da1bab26da9fa3ce35260a97509ec45cd9474f0dfffd2ec2d54f76962ac1c14d",
+      "app/entrypoint.sh": "344a7effb84f166c1cc24655e9644a7ac568e37304faff6f5a0e5c79471b487e",
+      "app/kokoro_triton/__init__.py": "33b3ff5c541b72d8dff41481bdf9761d13ef0f621306228ec36d9c8611e22ffa",
+      "app/kokoro_triton/benchmark.py": "8f8881ee08451a382318d9af1435c6b73ff7ed5bb7ea9b88a045b834bd869bc2",
+      "app/kokoro_triton/bootstrap.py": "72834ff1e75f03e33b2429461ea5a14631c37ebd1ce657aa8dca8a0366401ac4",
+      "app/kokoro_triton/cache.py": "e191a78257727c3eae5f2466461ce5a7bd3a6359f134d7ece47d4a9c2e721006",
+      "app/kokoro_triton/client.py": "81236d5ebb928695095e7b8f83cf1982ca71fb2c77e65fea528b2099696f30b7",
+      "app/kokoro_triton/contract.py": "e2ba93adb1de0c99bc6c6998b59b4ecb19f9cf05529230a84e6fca162f8a7367",
+      "app/kokoro_triton/graphs.py": "d3b15f8890ea33ff8b34436ded584b4c20155f900e19213b513e111cbe1195d7",
+      "app/kokoro_triton/prepare.py": "dc582d71977769e276db027fb57ab91ee2ddf21fe885c8faded0070b84fb821c",
+      "app/kokoro_triton/quality.py": "f04a5622f8617bfda3a210ab804dce879c5a79b75f606c13b483f53aa0210f35",
+      "app/kokoro_triton/run_benchmarks.py": "0cae7ced550f11aa4ad3ce9a8e6431e3e5a9bb7ef0c001b420106da40a9bdca7",
+      "app/kokoro_triton/runtime.py": "2ee27b8ffd7a7429f7c9c7914315797ac50152c96e1b350223fa5de7ea2a984a",
+      "app/kokoro_triton/settings.py": "e9238ea2a8b73edd6d768d518483753598d49ff34092290800c283c39ec70172",
+      "app/kokoro_triton/triton_model.py": "832909c2d5ae1c1cb4a455bd9f2618c796cf3aaf55541bd3d2e8a9a94c754e4d",
+      "app/texts.json": "81372dfd8f4ed9f4dbf342a4387639e73db2dac448e16127bc72dc5ec588e8e9"
+    },
+    "quality_gate": {
+      "max_wer_delta": 0.0,
+      "max_cer_delta": 0.0,
+      "max_abs_duration_delta_percent": 1.0
+    },
+    "validation": {
+      "unit_tests_passed": 12,
+      "ruff_check": true,
+      "ruff_format": true,
+      "shell_syntax": true
+    },
+    "container_memory_request": "12Gi",
+    "container_memory_limit": "12Gi",
+    "container_cpu_request": "2",
+    "container_cpu_limit": "16",
+    "quality_execution_note": "ASR was rerun on the saved matched WAVs with PyAV 16.1.0 in an isolated package overlay after the unpinned decoder failed. The Dockerfile now includes the same decoder pin; inference dependencies and timed measurements were unchanged.",
+    "runtime_packages": {
+      "numpy": "1.26.4",
+      "torch": "2.7.0+cu128",
+      "onnx": "1.18.0",
+      "onnxruntime-gpu": "1.22.0",
+      "cupy-cuda12x": "13.4.1",
+      "kokoro": "0.9.4",
+      "misaki": "0.9.4",
+      "spacy": "3.8.18",
+      "en-core-web-sm": "3.8.0",
+      "transformers": "4.51.3",
+      "phonemizer-fork": "3.3.2",
+      "huggingface-hub": "0.34.4",
+      "tritonclient": "2.74.0"
+    },
+    "asr_packages": {
+      "faster-whisper": "1.2.1",
+      "ctranslate2": "4.9.2",
+      "jiwer": "4.0.0",
+      "onnxruntime": "1.22.0",
+      "av": "16.1.0"
+    },
+    "provider_verification": {
+      "checked_chunks": 3,
+      "all_audio_finite": true,
+      "stages": {
+        "predictor": {
+          "executed_provider_events": {
+            "TensorrtExecutionProvider": 21,
+            "CUDAExecutionProvider": 15
+          },
+          "engine_files": 6,
+          "lstm_executed_provider_events": {
+            "CUDAExecutionProvider": 15
+          }
+        },
+        "decoder": {
+          "executed_provider_events": {
+            "TensorrtExecutionProvider": 6,
+            "CUDAExecutionProvider": 3
+          },
+          "engine_files": 2,
+          "lstm_executed_provider_events": {
+            "CUDAExecutionProvider": 3
+          }
+        }
+      }
+    },
+    "benchmark_image_config_digest": "sha256:faaa64f4f9f3c874c97b3ac0d875b648aa71ec46c1ab4698443169d84714c867",
+    "final_build_image_config_digest": "sha256:e556011d34b628d753a602ab05f5e9f7e872825400cfbcbdf940665f10cd110c",
+    "final_build_decoder_smoke": {
+      "av": "16.1.0",
+      "faster-whisper": "1.2.1",
+      "ctranslate2": "4.9.2",
+      "decoded_samples": 145200,
+      "sample_rate": 16000
+    },
+    "benchmark_dockerfile_sha256_before_asr_pin": "57b29d4796fc4582b880fbfe10f8578a51c44c1ecb1536e2fe9dbc399779bf40",
+    "kubernetes_version": "v1.37.3+k3s1",
+    "nvidia_device_plugin_version": "v0.20.2"
+  },
+  "worker_tuning_at_concurrency4": [
+    {
+      "workers": 1,
+      "concurrency": 4,
+      "elapsed_seconds": 7.799972118000028,
+      "completed": 96,
+      "errors": 0,
+      "requests_per_second": 12.307736303115803,
+      "audio_seconds_per_second": 128.84661442324355,
+      "latency_ms": {
+        "p50": 273.503438500029,
+        "p95": 561.4971174999823,
+        "p99": 567.2399676499481,
+        "max": 568.5493839999936
+      }
+    },
+    {
+      "workers": 2,
+      "concurrency": 4,
+      "elapsed_seconds": 6.000534764999884,
+      "completed": 96,
+      "errors": 0,
+      "requests_per_second": 15.998574087088363,
+      "audio_seconds_per_second": 167.4850724742063,
+      "latency_ms": {
+        "p50": 209.55490250003095,
+        "p95": 436.0785050000686,
+        "p99": 448.55717724996106,
+        "max": 459.18416699987574
+      }
+    }
+  ]
+}

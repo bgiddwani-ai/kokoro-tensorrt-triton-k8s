@@ -1,0 +1,423 @@
+{
+  "summary": {
+    "asr_model_revision": "d1d751a5f8271d482d14ca55d9e2deeebbae577f",
+    "eager_wer": 0.025604551920341393,
+    "triton_wer": 0.025604551920341393,
+    "eager_cer": 0.015546519971298732,
+    "triton_cer": 0.015546519971298732,
+    "wer_delta": 0.0,
+    "cer_delta": 0.0,
+    "max_abs_duration_delta_percent": 0.2538071065989911,
+    "passed": true
+  },
+  "cases": [
+    {
+      "case": 100,
+      "reference": "Please send fifteen tickets, not fifty.",
+      "eager": {
+        "seconds": 2.875,
+        "peak": 0.36743849515914917,
+        "rms": 0.04927783086895943,
+        "transcript": "Please send 15 tickets, not 50."
+      },
+      "triton": {
+        "seconds": 2.875,
+        "peak": 0.34871119260787964,
+        "rms": 0.054846156388521194,
+        "transcript": "Please send 15 tickets, not 50."
+      },
+      "duration_delta_percent": 0.0
+    },
+    {
+      "case": 101,
+      "reference": "Did you book the blue room or the green room?",
+      "eager": {
+        "seconds": 3.175,
+        "peak": 0.6512215733528137,
+        "rms": 0.044223491102457047,
+        "transcript": "Did you book the blue room or the green room?"
+      },
+      "triton": {
+        "seconds": 3.175,
+        "peak": 0.5701515674591064,
+        "rms": 0.051077332347631454,
+        "transcript": "Did you book the blue room or the green room?"
+      },
+      "duration_delta_percent": 0.0
+    },
+    {
+      "case": 102,
+      "reference": "The parcel weighs three and a half kilograms.",
+      "eager": {
+        "seconds": 2.875,
+        "peak": 0.45773229002952576,
+        "rms": 0.04580887034535408,
+        "transcript": "The parcel weighs three and a half kilograms."
+      },
+      "triton": {
+        "seconds": 2.875,
+        "peak": 0.4297216236591339,
+        "rms": 0.05176027491688728,
+        "transcript": "The parcel weighs three and a half kilograms."
+      },
+      "duration_delta_percent": 0.0
+    },
+    {
+      "case": 103,
+      "reference": "Your refund should arrive within seven working days.",
+      "eager": {
+        "seconds": 3.85,
+        "peak": 0.41274094581604004,
+        "rms": 0.03874291479587555,
+        "transcript": "Your refund should arrive within seven working days."
+      },
+      "triton": {
+        "seconds": 3.85,
+        "peak": 0.3822770118713379,
+        "rms": 0.04535635560750961,
+        "transcript": "Your refund should arrive within seven working days."
+      },
+      "duration_delta_percent": 0.0
+    },
+    {
+      "case": 104,
+      "reference": "Aarav and Meera are travelling from Pune to Chennai.",
+      "eager": {
+        "seconds": 3.475,
+        "peak": 0.3648366630077362,
+        "rms": 0.04577086493372917,
+        "transcript": "Arav and Mira are traveling from Pune to Chennai."
+      },
+      "triton": {
+        "seconds": 3.475,
+        "peak": 0.3366585373878479,
+        "rms": 0.052432093769311905,
+        "transcript": "Arav and Mira are traveling from Pune to Chennai."
+      },
+      "duration_delta_percent": 0.0
+    },
+    {
+      "case": 105,
+      "reference": "Turn left after the pharmacy, then cross the bridge.",
+      "eager": {
+        "seconds": 4.1,
+        "peak": 0.30329328775405884,
+        "rms": 0.04085570201277733,
+        "transcript": "Turn left after the pharmacy, then cross the bridge."
+      },
+      "triton": {
+        "seconds": 4.1,
+        "peak": 0.26992613077163696,
+        "rms": 0.047596488147974014,
+        "transcript": "Turn left after the pharmacy, then cross the bridge."
+      },
+      "duration_delta_percent": 0.0
+    },
+    {
+      "case": 106,
+      "reference": "She whispered, Are you sure this is the right key?",
+      "eager": {
+        "seconds": 3.05,
+        "peak": 0.5183808207511902,
+        "rms": 0.047604892402887344,
+        "transcript": "She whispered, are you sure this is the right key?"
+      },
+      "triton": {
+        "seconds": 3.05,
+        "peak": 0.48019805550575256,
+        "rms": 0.054266080260276794,
+        "transcript": "She whispered, are you sure this is the right key?"
+      },
+      "duration_delta_percent": 0.0
+    },
+    {
+      "case": 107,
+      "reference": "Neither the red switch nor the black switch is connected.",
+      "eager": {
+        "seconds": 4.1,
+        "peak": 0.4064278304576874,
+        "rms": 0.04257228970527649,
+        "transcript": "Neither the red switch nor the black switch is connected."
+      },
+      "triton": {
+        "seconds": 4.1,
+        "peak": 0.28227096796035767,
+        "rms": 0.04862619936466217,
+        "transcript": "Neither the red switch nor the black switch is connected."
+      },
+      "duration_delta_percent": 0.0
+    },
+    {
+      "case": 108,
+      "reference": "The afternoon service to Edinburgh has been delayed by twenty minutes. Passengers with connecting tickets should speak to a member of staff.",
+      "eager": {
+        "seconds": 8.675,
+        "peak": 0.9277520775794983,
+        "rms": 0.05104683339595795,
+        "transcript": "The afternoon service to Edinburgh has been delayed by 20 minutes. Passengers with connecting tickets should speak to a member of staff."
+      },
+      "triton": {
+        "seconds": 8.675,
+        "peak": 0.7330472469329834,
+        "rms": 0.05830692872405052,
+        "transcript": "The afternoon service to Edinburgh has been delayed by 20 minutes. Passengers with connecting tickets should speak to a member of staff."
+      },
+      "duration_delta_percent": 0.0
+    },
+    {
+      "case": 109,
+      "reference": "We received your payment on Tuesday, but the bank has not confirmed the transfer. Please keep your receipt until the account balance is updated.",
+      "eager": {
+        "seconds": 9.75,
+        "peak": 0.3691287934780121,
+        "rms": 0.0392858050763607,
+        "transcript": "We received your payment on Tuesday, but the bank has not confirmed the transfer. Please keep your receipt until the account balance is updated."
+      },
+      "triton": {
+        "seconds": 9.75,
+        "peak": 0.3562195897102356,
+        "rms": 0.04613374173641205,
+        "transcript": "We received your payment on Tuesday, but the bank has not confirmed the transfer. Please keep your receipt until the account balance is updated."
+      },
+      "duration_delta_percent": 0.0
+    },
+    {
+      "case": 110,
+      "reference": "Before starting the experiment, label each bottle and write down the room temperature. Use a clean measuring spoon for every sample.",
+      "eager": {
+        "seconds": 8.425,
+        "peak": 0.46143627166748047,
+        "rms": 0.05069483444094658,
+        "transcript": "Before starting the experiment, label each bottle and write down the room temperature. Use a clean measuring spoon for every sample."
+      },
+      "triton": {
+        "seconds": 8.425,
+        "peak": 0.4654831886291504,
+        "rms": 0.05860910937190056,
+        "transcript": "Before starting the experiment, label each bottle and write down the room temperature. Use a clean measuring spoon for every sample."
+      },
+      "duration_delta_percent": 0.0
+    },
+    {
+      "case": 111,
+      "reference": "The customer asked for a quiet table near the window. Although the restaurant was busy, the manager found a suitable place within a few minutes.",
+      "eager": {
+        "seconds": 9.75,
+        "peak": 0.6403307914733887,
+        "rms": 0.0421222560107708,
+        "transcript": "The customer asked for a quiet table near the window. Although the restaurant was busy, the manager found a suitable place within a few minutes."
+      },
+      "triton": {
+        "seconds": 9.75,
+        "peak": 0.4565442204475403,
+        "rms": 0.04891229048371315,
+        "transcript": "The customer asked for a quiet table near the window. Although the restaurant was busy, the manager found a suitable place within a few minutes."
+      },
+      "duration_delta_percent": 0.0
+    },
+    {
+      "case": 112,
+      "reference": "Ananya will collect the documents in Bengaluru tomorrow morning. Her colleague in Hyderabad will review the signed copies later in the week.",
+      "eager": {
+        "seconds": 8.7,
+        "peak": 0.32512450218200684,
+        "rms": 0.04996684193611145,
+        "transcript": "Ananya will collect the documents in Bengaluru tomorrow morning. Her colleague in Hyderabad will review the signed copies later in the week."
+      },
+      "triton": {
+        "seconds": 8.7,
+        "peak": 0.40866348147392273,
+        "rms": 0.05783028155565262,
+        "transcript": "Ananya will collect the documents in Bengaluru tomorrow morning. Her colleague in Hyderabad will review the signed copies later in the week."
+      },
+      "duration_delta_percent": 0.0
+    },
+    {
+      "case": 113,
+      "reference": "Would you prefer to reschedule the meeting, or should we send you a recording? Either option will include the notes and the revised project timetable.",
+      "eager": {
+        "seconds": 10.1,
+        "peak": 0.3931942582130432,
+        "rms": 0.0405624620616436,
+        "transcript": "Would you prefer to reschedule the meeting, or should we send you a recording? Either option will include the notes and the revised project timetable."
+      },
+      "triton": {
+        "seconds": 10.1,
+        "peak": 0.4328787624835968,
+        "rms": 0.047262173146009445,
+        "transcript": "Would you prefer to reschedule the meeting, or should we send you a recording? Either option will include the notes and the revised project timetable."
+      },
+      "duration_delta_percent": 0.0
+    },
+    {
+      "case": 114,
+      "reference": "The total is eighty six rupees and fifty paise. You can pay at the counter, request a digital receipt, and collect your order beside the entrance.",
+      "eager": {
+        "seconds": 9.35,
+        "peak": 0.5225242972373962,
+        "rms": 0.05097963660955429,
+        "transcript": "The total is 86 rupees and 50 paisa. You can pay at the counter, request a digital receipt, and collect your order beside the entrance."
+      },
+      "triton": {
+        "seconds": 9.35,
+        "peak": 0.4970453679561615,
+        "rms": 0.05798545852303505,
+        "transcript": "The total is 86 rupees and 50 paisa. You can pay at the counter, request a digital receipt, and collect your order beside the entrance."
+      },
+      "duration_delta_percent": 0.0
+    },
+    {
+      "case": 115,
+      "reference": "The first button saves your changes, while the second closes the window. If the connection drops, wait until it returns before trying again.",
+      "eager": {
+        "seconds": 9.85,
+        "peak": 0.5894296765327454,
+        "rms": 0.042892009019851685,
+        "transcript": "The first button saves your changes, while the second closes the window. If the connection drops, wait until it returns before trying again."
+      },
+      "triton": {
+        "seconds": 9.875,
+        "peak": 0.40881112217903137,
+        "rms": 0.04900688678026199,
+        "transcript": "The first button saves your changes, while the second closes the window. If the connection drops, wait until it returns before trying again."
+      },
+      "duration_delta_percent": 0.2538071065989911
+    },
+    {
+      "case": 116,
+      "reference": "At the community garden, Leela showed the visitors how to plant herbs in shallow wooden boxes. She explained that the soil should stay damp without becoming waterlogged. The children chose mint and coriander for their first experiment. Before leaving, everyone wrote a label so they could recognise the young plants when they returned.",
+      "eager": {
+        "seconds": 19.85,
+        "peak": 0.5787935256958008,
+        "rms": 0.051726799458265305,
+        "transcript": "At the community garden, Lila showed the visitors how to plant herbs in shallow wooden boxes. She explained that the soil should stay damp without becoming waterlogged. The children chose mint and coriander for their first experiment. Before leaving, everyone wrote a label so they could recognize the young plants when they returned."
+      },
+      "triton": {
+        "seconds": 19.85,
+        "peak": 0.420662522315979,
+        "rms": 0.05942170321941376,
+        "transcript": "At the community garden, Lila showed the visitors how to plant herbs in shallow wooden boxes. She explained that the soil should stay damp without becoming waterlogged. The children chose mint and coriander for their first experiment. Before leaving, everyone wrote a label so they could recognize the young plants when they returned."
+      },
+      "duration_delta_percent": 0.0
+    },
+    {
+      "case": 117,
+      "reference": "During the rehearsal, the sound engineer noticed a faint echo near the back of the hall. He moved one microphone and asked the musicians to repeat the opening passage. This time, every instrument could be heard clearly. The team saved the settings and checked the recording once more before opening the doors to the audience.",
+      "eager": {
+        "seconds": 21.125,
+        "peak": 0.47304844856262207,
+        "rms": 0.04122351482510567,
+        "transcript": "During the rehearsal, the sound engineer noticed a faint echo near the back of the hall. He moved one microphone and asked the musicians to repeat the opening passage. This time, every instrument could be heard clearly. The team saved the settings and checked the recording once more before opening the doors to the audience."
+      },
+      "triton": {
+        "seconds": 21.125,
+        "peak": 0.4529270529747009,
+        "rms": 0.048184722661972046,
+        "transcript": "During the rehearsal, the sound engineer noticed a faint echo near the back of the hall. He moved one microphone and asked the musicians to repeat the opening passage. This time, every instrument could be heard clearly. The team saved the settings and checked the recording once more before opening the doors to the audience."
+      },
+      "duration_delta_percent": 0.0
+    },
+    {
+      "case": 118,
+      "reference": "The family arrived at the station earlier than expected, leaving enough time for breakfast. Their youngest daughter watched the departure board while her brother carried the bags. When the platform number appeared, they followed the signs through the covered walkway. A member of staff helped them find seats together near the middle of the train.",
+      "eager": {
+        "seconds": 19.175,
+        "peak": 0.4577382802963257,
+        "rms": 0.05234876275062561,
+        "transcript": "The family arrived at the station earlier than expected, leaving enough time for breakfast. Their youngest daughter watched the departure board while her brother carried the bags. When the platform number appeared, they followed the signs through the covered walkway. A member of staff helped them find seats together near the middle of the train."
+      },
+      "triton": {
+        "seconds": 19.175,
+        "peak": 0.4817202687263489,
+        "rms": 0.06018046662211418,
+        "transcript": "The family arrived at the station earlier than expected, leaving enough time for breakfast. Their youngest daughter watched the departure board while her brother carried the bags. When the platform number appeared, they followed the signs through the covered walkway. A member of staff helped them find seats together near the middle of the train."
+      },
+      "duration_delta_percent": 0.0
+    },
+    {
+      "case": 119,
+      "reference": "The support team reviewed two reports that looked almost identical. In the first case, the customer had entered the wrong delivery date. In the second, the correct date had been changed after the order was confirmed. Keeping those details separate helped the team explain the problem clearly and choose the right solution for each customer.",
+      "eager": {
+        "seconds": 22.25,
+        "peak": 0.5595455169677734,
+        "rms": 0.041329436004161835,
+        "transcript": "The support team reviewed two reports that looked almost identical. In the first case, the customer had entered the wrong delivery date. In the second, the correct date had been changed after the order was confirmed. Keeping those details separate helped the team explain the problem clearly and choose the right solution for each customer."
+      },
+      "triton": {
+        "seconds": 22.25,
+        "peak": 0.4590624272823334,
+        "rms": 0.047941654920578,
+        "transcript": "The support team reviewed two reports that looked almost identical. In the first case, the customer had entered the wrong delivery date. In the second, the correct date had been changed after the order was confirmed. Keeping those details separate helped the team explain the problem clearly and choose the right solution for each customer."
+      },
+      "duration_delta_percent": 0.0
+    },
+    {
+      "case": 120,
+      "reference": "Nikhil organised a reading group for neighbours who wanted to learn about astronomy. They began with the phases of the moon and simple maps of the night sky. On a clear evening, the group met outside with notebooks and a small telescope. Several people were surprised to discover how much they could observe without travelling far from home.",
+      "eager": {
+        "seconds": 20.0,
+        "peak": 0.351106196641922,
+        "rms": 0.051691245287656784,
+        "transcript": "Nikhil organized a reading group for neighbors who wanted to learn about astronomy. They began with the phases of the moon and simple maps of the night sky. On a clear evening, the group met outside with notebooks and a small telescope. Several people were surprised to discover how much they could observe without traveling far from home."
+      },
+      "triton": {
+        "seconds": 19.975,
+        "peak": 0.4105704426765442,
+        "rms": 0.059498380869627,
+        "transcript": "Nikhil organized a reading group for neighbors who wanted to learn about astronomy. They began with the phases of the moon and simple maps of the night sky. On a clear evening, the group met outside with notebooks and a small telescope. Several people were surprised to discover how much they could observe without traveling far from home."
+      },
+      "duration_delta_percent": -0.12499999999999734
+    },
+    {
+      "case": 121,
+      "reference": "A useful experiment should make its assumptions clear before any measurements begin. The same inputs should be used for each comparison, and failed attempts should be recorded alongside successful ones. Small differences can become misleading when the conditions change. Careful notes make it easier for another person to repeat the work and understand the result.",
+      "eager": {
+        "seconds": 23.8,
+        "peak": 0.4862333834171295,
+        "rms": 0.04067469760775566,
+        "transcript": "A useful experiment should make its assumptions clear before any measurements begin. The same inputs should be used for each comparison, and failed attempts should be recorded alongside successful ones. Small differences can become misleading when the conditions change. Careful notes make it easier for another person to repeat the work and understand the"
+      },
+      "triton": {
+        "seconds": 23.825,
+        "peak": 0.40918853878974915,
+        "rms": 0.047442007809877396,
+        "transcript": "A useful experiment should make its assumptions clear before any measurements begin. The same inputs should be used for each comparison, and failed attempts should be recorded alongside successful ones. Small differences can become misleading when the conditions change. Careful notes make it easier for another person to repeat the work and understand the"
+      },
+      "duration_delta_percent": 0.10504201680672232
+    },
+    {
+      "case": 122,
+      "reference": "The shop received thirty boxes in the morning and another thirteen after lunch. Two boxes contained damaged items, so the assistant set them aside for inspection. She counted the remaining stock, checked the delivery note, and called the supplier. By the end of the afternoon, the replacement order had been confirmed and the records were up to date.",
+      "eager": {
+        "seconds": 21.075,
+        "peak": 0.6016709804534912,
+        "rms": 0.0522003211081028,
+        "transcript": "The shop received 30 boxes in the morning and another 13 after lunch. Two boxes contained damaged items, so the assistant set them aside for inspection. She counted the remaining stock, checked the delivery note, and called the supplier. By the end of the afternoon, the replacement order had been confirmed and the records were up to date."
+      },
+      "triton": {
+        "seconds": 21.075,
+        "peak": 0.5145842432975769,
+        "rms": 0.05977623909711838,
+        "transcript": "The shop received 30 boxes in the morning and another 13 after lunch. Two boxes contained damaged items, so the assistant set them aside for inspection. She counted the remaining stock, checked the delivery note, and called the supplier. By the end of the afternoon, the replacement order had been confirmed and the records were up to date."
+      },
+      "duration_delta_percent": 0.0
+    },
+    {
+      "case": 123,
+      "reference": "As the storm approached, the caretakers closed the outer gates and checked the windows in every classroom. They moved the books away from the damp wall and placed a bucket beneath a small leak. The building stayed warm throughout the evening. When the rain finally stopped, they walked around the grounds to check for fallen branches.",
+      "eager": {
+        "seconds": 20.525,
+        "peak": 0.5229251980781555,
+        "rms": 0.04172474890947342,
+        "transcript": "As the storm approached, the caretakers closed the outer gates and checked the windows in every classroom. They moved the books away from the damp wall and placed a bucket beneath a small leak. The building stayed warm throughout the evening. When the rain finally stopped, they walked around the grounds to check for fallen branches."
+      },
+      "triton": {
+        "seconds": 20.525,
+        "peak": 0.4265636205673218,
+        "rms": 0.04854751378297806,
+        "transcript": "As the storm approached, the caretakers closed the outer gates and checked the windows in every classroom. They moved the books away from the damp wall and placed a bucket beneath a small leak. The building stayed warm throughout the evening. When the rain finally stopped, they walked around the grounds to check for fallen branches."
+      },
+      "duration_delta_percent": 0.0
+    }
+  ]
+}

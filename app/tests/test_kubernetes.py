@@ -25,6 +25,6 @@ class KubernetesTests(unittest.TestCase):
         self.assertFalse(spec.get("hostIPC", False))
         self.assertFalse(spec.get("hostPID", False))
         settings = {item["name"]: item["value"] for item in container["env"]}
-        self.assertEqual(settings["KOKORO_WORKERS"], "4")
+        self.assertEqual(settings["KOKORO_WORKERS"], "2")
         self.assertEqual(settings["KOKORO_MPS"], "1")
         self.assertEqual(settings["KOKORO_WORKSPACE_MIB"], "4096")

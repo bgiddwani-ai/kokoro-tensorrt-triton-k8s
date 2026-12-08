@@ -1,0 +1,219 @@
+{
+  "summary": {
+    "asr_model_revision": "d1d751a5f8271d482d14ca55d9e2deeebbae577f",
+    "eager_wer": 0.026143790849673203,
+    "triton_wer": 0.026143790849673203,
+    "eager_cer": 0.011308562197092083,
+    "triton_cer": 0.011308562197092083,
+    "wer_delta": 0.0,
+    "cer_delta": 0.0,
+    "max_abs_duration_delta_percent": 0.2865329512893977,
+    "passed": true
+  },
+  "cases": [
+    {
+      "case": 0,
+      "reference": "Hello, welcome to our voice assistant.",
+      "eager": {
+        "seconds": 2.875,
+        "peak": 0.37111005187034607,
+        "rms": 0.04641597345471382,
+        "transcript": "Hello, welcome to our voice assistant."
+      },
+      "triton": {
+        "seconds": 2.875,
+        "peak": 0.3825233578681946,
+        "rms": 0.05259846895933151,
+        "transcript": "Hello, welcome to our voice assistant."
+      },
+      "duration_delta_percent": 0.0
+    },
+    {
+      "case": 1,
+      "reference": "Please confirm your delivery address.",
+      "eager": {
+        "seconds": 3.075,
+        "peak": 0.389116495847702,
+        "rms": 0.04032599925994873,
+        "transcript": "Please confirm your delivery address."
+      },
+      "triton": {
+        "seconds": 3.075,
+        "peak": 0.3779624104499817,
+        "rms": 0.04717712849378586,
+        "transcript": "Please confirm your delivery address."
+      },
+      "duration_delta_percent": 0.0
+    },
+    {
+      "case": 2,
+      "reference": "Your appointment is tomorrow at nine in the morning.",
+      "eager": {
+        "seconds": 3.1,
+        "peak": 0.3474145233631134,
+        "rms": 0.0450190044939518,
+        "transcript": "Your appointment is tomorrow at 9 in the morning."
+      },
+      "triton": {
+        "seconds": 3.1,
+        "peak": 0.34236425161361694,
+        "rms": 0.05181046202778816,
+        "transcript": "Your appointment is tomorrow at 9 in the morning."
+      },
+      "duration_delta_percent": 0.0
+    },
+    {
+      "case": 3,
+      "reference": "The train to London leaves in ten minutes.",
+      "eager": {
+        "seconds": 3.375,
+        "peak": 0.41240793466567993,
+        "rms": 0.03971974179148674,
+        "transcript": "The train to London leaves in 10 minutes."
+      },
+      "triton": {
+        "seconds": 3.375,
+        "peak": 0.483569473028183,
+        "rms": 0.04648032411932945,
+        "transcript": "The train to London leaves in 10 minutes."
+      },
+      "duration_delta_percent": 0.0
+    },
+    {
+      "case": 4,
+      "reference": "The weather forecast says that the morning will be clear, with a gentle breeze arriving from the coast by late afternoon.",
+      "eager": {
+        "seconds": 7.55,
+        "peak": 0.4892326593399048,
+        "rms": 0.04960687831044197,
+        "transcript": "The weather forecast says that the morning will be clear with a gentle breeze arriving from the coast by late afternoon."
+      },
+      "triton": {
+        "seconds": 7.55,
+        "peak": 0.4558224678039551,
+        "rms": 0.05715463310480118,
+        "transcript": "The weather forecast says that the morning will be clear, with a gentle breeze arriving from the coast by late afternoon."
+      },
+      "duration_delta_percent": 0.0
+    },
+    {
+      "case": 5,
+      "reference": "To reset your password, open the settings menu, select account security, and follow the instructions sent to your email address.",
+      "eager": {
+        "seconds": 9.075,
+        "peak": 0.45154449343681335,
+        "rms": 0.04299512133002281,
+        "transcript": "To reset your password, open the Settings menu, select Account Security, and follow the instructions sent to your email address."
+      },
+      "triton": {
+        "seconds": 9.075,
+        "peak": 0.44623008370399475,
+        "rms": 0.049445826560258865,
+        "transcript": "To reset your password, open the Settings menu, select Account Security, and follow the instructions sent to your email address."
+      },
+      "duration_delta_percent": 0.0
+    },
+    {
+      "case": 6,
+      "reference": "Our new speech system helps people listen to articles, learn unfamiliar words, and interact with applications using a natural voice.",
+      "eager": {
+        "seconds": 8.725,
+        "peak": 0.5249865651130676,
+        "rms": 0.050517383962869644,
+        "transcript": "Our new speech system helps people listen to articles, learn unfamiliar words, and interact with applications using a natural voice."
+      },
+      "triton": {
+        "seconds": 8.7,
+        "peak": 0.4657208323478699,
+        "rms": 0.05794191733002663,
+        "transcript": "Our new speech system helps people listen to articles, learn unfamiliar words, and interact with applications using a natural voice."
+      },
+      "duration_delta_percent": -0.2865329512893977
+    },
+    {
+      "case": 7,
+      "reference": "The museum opens at ten o'clock on weekdays. Children can enter free of charge, and guided tours begin every thirty minutes.",
+      "eager": {
+        "seconds": 9.175,
+        "peak": 0.5251558423042297,
+        "rms": 0.04151853919029236,
+        "transcript": "The museum opens at 10 o'clock on weekdays. Children can enter free of charge and guided tour begin every 30 minutes."
+      },
+      "triton": {
+        "seconds": 9.175,
+        "peak": 0.3678441345691681,
+        "rms": 0.04831792041659355,
+        "transcript": "The museum opens at 10 o'clock on weekdays. Children can enter free of charge and guided tour begin every 30 minutes."
+      },
+      "duration_delta_percent": 0.0
+    },
+    {
+      "case": 8,
+      "reference": "On Saturday morning, Maya packed a small bag and set off towards the mountains. The road wound through quiet villages and fields of bright yellow flowers. After several hours, she reached a wooden bridge beside a clear stream, where she stopped to enjoy the view and share lunch with her friends.",
+      "eager": {
+        "seconds": 17.65,
+        "peak": 0.5635315775871277,
+        "rms": 0.051029231399297714,
+        "transcript": "On Saturday morning, Maya packed a small bag and set off towards the mountains. The road wound through quiet villages and fields of bright yellow flowers. After several hours, she reached a wooden bridge beside a clear stream, where she stopped to enjoy the view and share lunch with her friends."
+      },
+      "triton": {
+        "seconds": 17.65,
+        "peak": 0.4015910029411316,
+        "rms": 0.05880369618535042,
+        "transcript": "On Saturday morning, Maya packed a small bag and set off towards the mountains. The road wound through quiet villages and fields of bright yellow flowers. After several hours, she reached a wooden bridge beside a clear stream, where she stopped to enjoy the view and share lunch with her friends."
+      },
+      "duration_delta_percent": 0.0
+    },
+    {
+      "case": 9,
+      "reference": "A reliable voice assistant needs more than fast speech generation. It must pronounce words clearly, preserve the meaning of each sentence, and respond consistently when many people use it at the same time. Careful testing across short messages and longer passages helps reveal problems before a service reaches its customers.",
+      "eager": {
+        "seconds": 22.75,
+        "peak": 0.48461636900901794,
+        "rms": 0.04081582650542259,
+        "transcript": "A reliable voice assistant needs more than fast speech generation. It must pronounce words clearly, preserve the meaning of each sentence, and respond consistently when many people use it at the same time. Careful testing across short messages and longer passages helps reveal problems before a service reaches its customers."
+      },
+      "triton": {
+        "seconds": 22.75,
+        "peak": 0.40365898609161377,
+        "rms": 0.04745514690876007,
+        "transcript": "A reliable voice assistant needs more than fast speech generation. It must pronounce words clearly, preserve the meaning of each sentence, and respond consistently when many people use it at the same time. Careful testing across short messages and longer passages helps reveal problems before a service reaches its customers."
+      },
+      "duration_delta_percent": 0.0
+    },
+    {
+      "case": 10,
+      "reference": "The library has announced a new programme for local students. Every Wednesday afternoon, volunteers will help children practise reading and discover books about science, history, and the natural world. Families are welcome to join the first session, meet the organisers, and suggest topics for future workshops.",
+      "eager": {
+        "seconds": 19.6,
+        "peak": 0.5444220900535583,
+        "rms": 0.05240965262055397,
+        "transcript": "The library has announced a new program for local students. Every Wednesday afternoon, volunteers will help children practice reading and discover books about science, history, and the natural world. Families are welcome to join the first session, meet the organizers, and suggest topics for future workshops."
+      },
+      "triton": {
+        "seconds": 19.6,
+        "peak": 0.5865108966827393,
+        "rms": 0.060082271695137024,
+        "transcript": "The library has announced a new program for local students. Every Wednesday afternoon, volunteers will help children practice reading and discover books about science, history, and the natural world. Families are welcome to join the first session, meet the organizers, and suggest topics for future workshops."
+      },
+      "duration_delta_percent": 0.0
+    },
+    {
+      "case": 11,
+      "reference": "When the power returned, the team checked each computer and reviewed the records from the previous evening. Nothing important had been lost. They made fresh copies of the documents, called their colleagues to explain the delay, and agreed to finish the remaining work before the end of the day.",
+      "eager": {
+        "seconds": 18.7,
+        "peak": 0.5604838728904724,
+        "rms": 0.04321135953068733,
+        "transcript": "When the power returned, the team checked each computer and reviewed the records from the previous evening. Nothing important had been lost. They made fresh copies of the documents, called their colleagues to explain the delay, and agreed to finish the remaining work before the end of the day."
+      },
+      "triton": {
+        "seconds": 18.7,
+        "peak": 0.5053688287734985,
+        "rms": 0.04954192787408829,
+        "transcript": "When the power returned, the team checked each computer and reviewed the records from the previous evening. Nothing important had been lost. They made fresh copies of the documents, called their colleagues to explain the delay, and agreed to finish the remaining work before the end of the day."
+      },
+      "duration_delta_percent": 0.0
+    }
+  ]
+}
